@@ -8,6 +8,7 @@ import Career from "@/components/sections/Career";
 import Contact from "@/components/sections/Contact";
 import Intro from "@/components/sections/Intro";
 import Services from "@/components/sections/Services";
+import Showcase from "@/components/sections/Showcase";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
             <About />
             <Career />
             <Services />
+            <Showcase />
             <Contact />
           </div>
         </div>

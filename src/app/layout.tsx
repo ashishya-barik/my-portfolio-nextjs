@@ -28,6 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href="/css/cdheadline.css" />
         <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
         <link rel="stylesheet" href="/css/style.min.css" />
+        <link rel="stylesheet" href="/css/custom.css" />
       </head>
       <body className="relative custom_cursor">
         <CustomCursor />

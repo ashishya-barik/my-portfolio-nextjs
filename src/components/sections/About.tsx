@@ -44,8 +44,8 @@ export default function About() {
               <li>
                 <span className="flex-[0_0_6rem]">Email</span> <span className="flex-[0_0_2rem]">:</span>{" "}
                 <span className="text-black dark:text-white">
-                  <a href="mailto:ashishyaabarik@gmail.com" target="_blank" rel="noopener noreferrer">
-                    ashishyaabarik@gmail.com
+                  <a href="mailto:aashishya.barik@gmail.com" target="_blank" rel="noopener noreferrer">
+                    aashishya.barik@gmail.com
                   </a>
                 </span>
               </li>
@@ -73,7 +73,7 @@ export default function About() {
             <ul className="grid grid-cols-2 gap-6 counters md:grid-cols-4 xl:gap-8">
               <li>
                 <div className="mb-1 text-2xl font-semibold md:text-3xl number text-theme 2xl:text-4xl">
-                  <CountUp value={5.7} decimals={1} />+
+                  <CountUp value={6.1} decimals={1} />+
                 </div>
                 <div className="text-sm">Years Of Experience</div>
               </li>
@@ -81,19 +81,19 @@ export default function About() {
                 <div className="mb-1 text-2xl font-semibold md:text-3xl number text-theme 2xl:text-4xl">
                   <CountUp value={250} />+
                 </div>
-                <div className="text-sm">Handled Projects</div>
+                <div className="text-sm">Projects delivered</div>
               </li>
               <li>
                 <div className="mb-1 text-2xl font-semibold md:text-3xl number text-theme 2xl:text-4xl">
-                  <CountUp value={25} />+
+                  <CountUp value={9} />+
                 </div>
-                <div className="text-sm">Open Source Libraries</div>
+                <div className="text-sm">plugins built</div>
               </li>
               <li>
                 <div className="mb-1 text-2xl font-semibold md:text-3xl number text-theme 2xl:text-4xl">
-                  <CountUp value={18} />
+                  <CountUp value={3} />
                 </div>
-                <div className="text-sm">Awards Won</div>
+                <div className="text-sm">Certifications earned</div>
               </li>
             </ul>
           </div>

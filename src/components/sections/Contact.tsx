@@ -63,7 +63,7 @@ export default function Contact() {
                   <div className="flex-1">
                     <h6 className="text-lg text-black dark:text-white">E-mail</h6>
                     <p className="text-sm">
-                      <a href="mailto:ashishyaabarik@gmail.com">ashishyaabarik@gmail.com</a>
+                      <a href="mailto:aashishya.barik@gmail.com">aashishya.barik@gmail.com</a>
                     </p>
                   </div>
                 </li>
@@ -135,6 +135,9 @@ export default function Contact() {
               </a>{" "}
               <a href="https://www.facebook.com/fb.ashishya" target="_blank" rel="noopener noreferrer" title="Facebook">
                 <i className="fab fa-facebook-f"></i>
+              </a>{" "}
+              <a href="https://wa.me/917377266338" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+                <i className="fab fa-whatsapp"></i>
               </a>
             </div>
             <div className="footer-logo">

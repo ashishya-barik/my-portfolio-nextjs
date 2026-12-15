@@ -118,6 +118,15 @@ export default function NavRail() {
               title="Facebook"
             >
               <i className="fab fa-facebook-f"></i>
+            </a>{" "}
+            <a
+              href="https://wa.me/917377266338"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-theme"
+              title="WhatsApp"
+            >
+              <i className="fab fa-whatsapp"></i>
             </a>
           </div>
         </div>

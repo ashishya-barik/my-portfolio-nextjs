@@ -1,4 +1,4 @@
-import CircleProgress from "./CircleProgress";
+import SidebarAvailability from "./SidebarAvailability";
 import RotatingWords from "./RotatingWords";
 export default function SiteHeader() {
   return (
@@ -122,6 +122,9 @@ export default function SiteHeader() {
             title="Share with Facebook"
           >
             <i className="fab fa-facebook"></i>
+          </a>{" "}
+          <a href="https://wa.me/917377266338" target="_blank" rel="noopener noreferrer" title="Share with WhatsApp">
+            <i className="fab fa-whatsapp"></i>
           </a>
         </div>
       </div>
@@ -145,11 +148,8 @@ export default function SiteHeader() {
           <div className="pt-6 mx-4 border-t lg:mx-6 user-meta-info md:mx-7 my-7 border-platinum dark:border-metalBlack">
             <ul className="space-y-3 *:flex *:text-sm">
               <li>
-                <span className="flex-1 font-medium text-black dark:text-white">Residence:</span> <span>India</span>
-              </li>
-              <li>
-                <span className="flex-1 font-medium text-black dark:text-white">City:</span>{" "}
-                <span>Bhubaneswar, Odisha</span>
+                <span className="flex-1 font-medium text-black dark:text-white">Residence:</span>{" "}
+                <span>Bhubaneswar, Odisha, India</span>
               </li>
               <li>
                 <span className="flex-1 font-medium text-black dark:text-white">GitHub:</span>{" "}
@@ -162,25 +162,7 @@ export default function SiteHeader() {
             </ul>
           </div>
           <div className="px-4 py-5 lg:py-6 lg:px-6 rounded-2xl md:px-8 bg-flashWhite dark:bg-metalBlack">
-            <div className="text-sm font-medium text-black dark:text-white">Skills</div>
-            <div className="flex items-center justify-between my-4 space-x-4 skills_circle *:space-y-2 *:text-center skills-new ">
-              <div className="progressCircle">
-                <CircleProgress percent={95} fill="#00BC91" />
-                <p className="text-[13px] font-normal dark:font-light text-black dark:text-white/90">WordPress</p>
-              </div>
-              <div className="progressCircle">
-                <CircleProgress percent={80} fill="#00BC91" />
-                <p className="text-[13px] font-normal dark:font-light text-black dark:text-white/90">Next.js</p>
-              </div>
-              <div className="progressCircle">
-                <CircleProgress percent={80} fill="#00BC91" />
-                <p className="text-[13px] font-normal dark:font-light text-black dark:text-white/90">Laravel</p>
-              </div>
-              <div className="progressCircle">
-                <CircleProgress percent={70} fill="#00BC91" />
-                <p className="text-[13px] font-normal dark:font-light text-black dark:text-white/90">PHP</p>
-              </div>
-            </div>
+            <SidebarAvailability />
             <div className="mt-6">
               <a
                 href="/ashishya-barik-6-8-26.pdf"

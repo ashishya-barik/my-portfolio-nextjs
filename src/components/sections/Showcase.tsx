@@ -1,0 +1,114 @@
+import CertificateGallery from "../CertificateGallery";
+import { certificates, passionProjects, topRatedProjects, wordpressPlugins, type LinkItem } from "@/data/showcase";
+
+const hostOf = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+};
+
+type SectionProps = {
+  id: string;
+  icon: string;
+  label: string;
+  lead: string;
+  accent: string;
+  subtitle: string;
+  children: React.ReactNode;
+};
+
+// Same card / heading markup as the About, Career and Services sections.
+function Section({ id, icon, label, lead, accent, subtitle, children }: SectionProps) {
+  return (
+    <div id={id}>
+      <div className="px-5 py-8 md:p-8 bg-white dark:bg-nightBlack rounded-2xl lg:p-10 2xl:p-13">
+        <div className="inline-flex items-center gap-2 px-4 py-2 text-xs tracking-wide text-black dark:text-white border lg:px-5 section-name border-platinum dark:border-greyBlack200 rounded-4xl">
+          <i className={`${icon} text-theme`}></i> {label}
+        </div>
+        <div className="mt-7 md:mt-10 section-title">
+          <h2 className="title text-[32px] md:text-4xl lg:text-5xl font-extralight text-black dark:text-white leading-1.27">
+            {lead} <span className="font-semibold text-theme">{accent}</span>
+          </h2>
+          <p className="max-w-2xl mt-4 md:mt-6 subtitle">{subtitle}</p>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function LinkGrid({ items, icon }: { items: LinkItem[]; icon: string }) {
+  return (
+    <div className="ab-links">
+      {items.map((item, i) => (
+        <a key={`${item.url}-${i}`} className="ab-link" href={item.url} target="_blank" rel="noopener noreferrer">
+          <span className="ab-link__icon">
+            <i className={icon}></i>
+          </span>
+          <span className="ab-link__text">
+            <span className="ab-link__title">{item.title}</span>
+            <span className="ab-link__host">{hostOf(item.url)}</span>
+          </span>
+          <i className="fal fa-external-link-alt ab-link__arrow"></i>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+export default function Showcase() {
+  return (
+    <>
+      {certificates.length > 0 && (
+        <Section
+          id="certificates"
+          icon="fal fa-award"
+          label="CERTIFICATES"
+          lead="Professional"
+          accent="Certificates"
+          subtitle="Courses and certifications I have completed along the way."
+        >
+          <CertificateGallery items={certificates} />
+        </Section>
+      )}
+      {topRatedProjects.length > 0 && (
+        <Section
+          id="top-projects"
+          icon="fal fa-rocket"
+          label="PROJECTS"
+          lead="Top Rated"
+          accent="Projects"
+          subtitle="A selection of live projects I'm most proud of. Click any card to visit."
+        >
+          <LinkGrid items={topRatedProjects} icon="fal fa-star" />
+        </Section>
+      )}
+      {passionProjects.length > 0 && (
+        <Section
+          id="passion-projects"
+          icon="fal fa-lightbulb"
+          label="EXPLORATIONS"
+          lead="Passion"
+          accent="Projects"
+          subtitle="Ideas that started in my own mind. Built to explore, learn and experiment."
+        >
+          <LinkGrid items={passionProjects} icon="fal fa-lightbulb" />
+        </Section>
+      )}
+      {wordpressPlugins.length > 0 && (
+        <Section
+          id="plugins"
+          icon="fab fa-wordpress"
+          label="WORDPRESS"
+          lead="WordPress"
+          accent="Plugins"
+          subtitle="Plugins I have developed for the WordPress ecosystem."
+        >
+          <LinkGrid items={wordpressPlugins} icon="fab fa-wordpress" />
+        </Section>
+      )}
+    </>
+  );
+}
