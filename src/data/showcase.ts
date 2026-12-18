@@ -5,7 +5,7 @@
 // ---------------------------------------------------------------------------
 
 export type Certificate = { src: string; alt: string };
-export type LinkItem = { title: string; url: string };
+export type LinkItem = { title: string; url: string; target?: string; logo?: string };
 
 // Put your certificate images in /public/images/certificates/ and list them here.
 export const certificates: Certificate[] = [
@@ -15,17 +15,13 @@ export const certificates: Certificate[] = [
 ];
 
 export const topRatedProjects: LinkItem[] = [
-  { title: "Project name one", url: "https://example.com" },
-  { title: "Project name two", url: "https://example.com" },
-  { title: "Project name three", url: "https://example.com" },
+  { title: "Hisaab", url: "https://hisaab-nu-three.vercel.app/" },
 ];
 
 export const passionProjects: LinkItem[] = [
   { title: "Idea name one", url: "https://example.com" },
-  { title: "Idea name two", url: "https://example.com" },
 ];
 
 export const wordpressPlugins: LinkItem[] = [
-  { title: "Plugin name one", url: "https://example.com" },
-  { title: "Plugin name two", url: "https://example.com" },
+  { title: "Custom Contact Form", target: "_blank", url: "https://github.com/ashishya-barik/WordPress-Plugins/tree/main/custom-contact-form", logo: "/images/logos/custom-contact-form.png" },
 ];

@@ -39,13 +39,29 @@ function Section({ id, icon, label, lead, accent, subtitle, children }: SectionP
   );
 }
 
-function LinkGrid({ items, icon }: { items: LinkItem[]; icon: string }) {
+// Shown when an item has no `logo` of its own.
+const PLACEHOLDER_LOGO = "/images/placeholder-logo.svg";
+
+const logoTile: React.CSSProperties = {
+  width: 44,
+  height: 44,
+  padding: 6,
+  borderRadius: 10,
+  background: "rgba(255, 255, 255, 0.06)",
+};
+
+function LinkGrid({ items }: { items: LinkItem[] }) {
   return (
     <div className="ab-links">
       {items.map((item, i) => (
         <a key={`${item.url}-${i}`} className="ab-link" href={item.url} target="_blank" rel="noopener noreferrer">
-          <span className="ab-link__icon">
-            <i className={icon}></i>
+          <span className="ab-link__icon" style={logoTile}>
+            <img
+              src={item.logo || PLACEHOLDER_LOGO}
+              alt=""
+              loading="lazy"
+              style={{ width: "100%", height: "100%", objectFit: "contain" }}
+            />
           </span>
           <span className="ab-link__text">
             <span className="ab-link__title">{item.title}</span>
@@ -82,7 +98,7 @@ export default function Showcase() {
           accent="Projects"
           subtitle="A selection of live projects I'm most proud of. Click any card to visit."
         >
-          <LinkGrid items={topRatedProjects} icon="fal fa-star" />
+          <LinkGrid items={topRatedProjects} />
         </Section>
       )}
       {passionProjects.length > 0 && (
@@ -94,7 +110,7 @@ export default function Showcase() {
           accent="Projects"
           subtitle="Ideas that started in my own mind. Built to explore, learn and experiment."
         >
-          <LinkGrid items={passionProjects} icon="fal fa-lightbulb" />
+          <LinkGrid items={passionProjects} />
         </Section>
       )}
       {wordpressPlugins.length > 0 && (
@@ -106,7 +122,7 @@ export default function Showcase() {
           accent="Plugins"
           subtitle="Plugins I have developed for the WordPress ecosystem."
         >
-          <LinkGrid items={wordpressPlugins} icon="fab fa-wordpress" />
+          <LinkGrid items={wordpressPlugins} />
         </Section>
       )}
     </>

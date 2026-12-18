@@ -18,7 +18,7 @@ export default function About() {
             </p>
           </div>
           <div className="mt-6 section-content">
-            <div className="inline-flex flex-wrap items-center gap-2 mb-5 text-sm md:gap-4 *:inline-block *:px-3.5 *:py-2 *:transition *:duration-300 *:border *:border-dashed *:text-black dark:*:text-white/70 *:border-platinum dark:*:border-greyBlack *:rounded-3xl md:*:px-5 md:*:py-2">
+            {/* <div className="inline-flex flex-wrap items-center gap-2 mb-5 text-sm md:gap-4 *:inline-block *:px-3.5 *:py-2 *:transition *:duration-300 *:border *:border-dashed *:text-black dark:*:text-white/70 *:border-platinum dark:*:border-greyBlack *:rounded-3xl md:*:px-5 md:*:py-2">
               <a className="hover:text-theme dark:hover:text-white">PayloadCMS</a>{" "}
               <a className="hover:text-theme dark:hover:text-white">Next.js</a>{" "}
               <a className="hover:text-theme dark:hover:text-white">Laravel</a>{" "}
@@ -33,7 +33,7 @@ export default function About() {
               <a className="hover:text-theme dark:hover:text-white">Postman</a>{" "}
               <a className="hover:text-theme dark:hover:text-white">GraphQL</a>{" "}
               <a className="hover:text-theme dark:hover:text-white">AWS</a>
-            </div>
+            </div> */}
             <ul className="grid mt-4 mb-10 text-sm lg:mt-6 md:grid-cols-2 gap-x-8 gap-y-3 *:flex *:items-center">
               <li>
                 <span className="flex-[0_0_6rem]">Phone</span> <span className="flex-[0_0_2rem]">:</span>{" "}

@@ -11,7 +11,7 @@ export default function Career() {
               Career <span className="font-semibold text-theme">Journey</span>
             </h2>
             <p className="max-w-xl mt-4 md:mt-6 subtitle">
-              Over 4.8 years of proven experience in delivering scalable digital solutions, driving project success, and
+              Over 6.1 years of proven experience in delivering scalable digital solutions, driving project success, and
               contributing to organizational growth.
             </p>
           </div>
@@ -26,7 +26,7 @@ export default function Career() {
                 </div>
                 <div className="md:flex-1 md:pl-16 relative md:before:content-[''] md:before:absolute md:before:-left-1 md:before:top-3 md:before:w-2 md:before:h-2 md:before:bg-theme md:before:rounded-full md:before:shadow-dots_glow">
                   <h4 className="text-xl xl:text-2xl font-medium xl:font-medium leading-7 text-black dark:text-white mb-2.5">
-                    Sr. Software Engineer - Team Lead
+                    Software Engineer - Team Lead
                   </h4>
                   <ul className="list-disc list-inside space-y-2 text-[14px] text-black dark:text-white/80 pl-2 md:pl-6">
                     <li>

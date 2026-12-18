@@ -54,12 +54,12 @@ export default function SiteHeader() {
             </a>
           </li>
           <li data-scroll-nav="2" className="relative group">
-            <a href="#service" className="flex items-center space-x-2 group">
+            <a href="#expertise" className="flex items-center space-x-2 group">
               <span className="w-5 text-black dark:text-white group-[&.active]:text-theme">
                 <i className="fal fa-briefcase"></i>
               </span>{" "}
               <span className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
-                Service
+                Expertise
               </span>
             </a>
           </li>
