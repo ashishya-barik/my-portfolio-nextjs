@@ -5,11 +5,17 @@ export default function Contact() {
   return (
     <>
       <div data-scroll-index="8" id="contact">
-        <div className="contact-section px-5 py-8 md:p-8 bg-white dark:bg-nightBlack rounded-2xl lg:p-10 2xl:p-13">
-          <div className="inline-flex items-center gap-2 px-4 py-2 text-xs tracking-wide text-black dark:text-white border lg:px-5 section-name border-platinum dark:border-greyBlack200 rounded-4xl">
+        <div
+          className="contact-section relative overflow-hidden px-5 py-8 md:p-8 bg-white dark:bg-nightBlack rounded-2xl lg:p-10 2xl:p-13"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 60% 60% at 100% 36%, rgba(6, 148, 162, 0.14) 0%, rgba(11, 79, 92, 0.06) 45%, rgba(10, 14, 18, 0) 75%), linear-gradient(to left, #0d1115 0%, #0b1115 55%, #09171c 100%)",
+          }}
+        >
+          <div className="relative z-10 inline-flex items-center gap-2 px-4 py-2 text-xs tracking-wide text-black dark:text-white border lg:px-5 section-name border-platinum dark:border-greyBlack200 rounded-4xl">
             <i className="fal fa-envelope-open text-theme"></i> CONTACT
           </div>
-          <div className="mb-10 mt-7 section-title">
+          <div className="relative z-10 mb-10 mt-7 section-title">
             <h2 className="title text-[32px] md:text-4xl lg:text-5xl font-extralight text-black dark:text-white leading-1.27">
               Contact <span className="font-semibold text-theme">Me.</span>
             </h2>
@@ -18,7 +24,7 @@ export default function Contact() {
               do aute
             </p>
           </div>
-          <div className="grid gap-12 mt-8 mb-10 md:my-12 md:grid-cols-12">
+          <div className="relative z-10 grid gap-12 mt-8 mb-10 md:my-12 md:grid-cols-12">
             <div className="md:col-span-5">
               <ul className="contact-info space-y-6 md:space-y-10 2xl:space-y-12 *:flex *:flex-wrap *:items-center *:gap-5">
                 <li>
@@ -35,7 +41,7 @@ export default function Contact() {
                     <h6 className="text-lg text-black dark:text-white">Location</h6>
                     <p className="text-sm">
                       <a href="https://maps.app.goo.gl/aEyEfZCDkQcQwQsf7" target="_blank" rel="noopener noreferrer">
-                        Jannat, Bomikhal Canal Road, Bhubaneswer, Odisha, Pin- 751025
+                        1082, Satya Vihar, Bhubaneswer, Odisha, India, Pin- 751010
                       </a>
                     </p>
                   </div>
@@ -101,7 +107,7 @@ export default function Contact() {
               <ContactForm />
             </div>
           </div>
-          <div className="site-footer">
+          <div className="relative z-10 site-footer">
             <div className="footer-socials">
               <a href="https://github.com/ashishya-barik" target="_blank" rel="noopener noreferrer" title="GitHub">
                 <i className="fab fa-github"></i>
@@ -146,7 +152,7 @@ export default function Contact() {
             <div className="footer-copyright">
               <p>
                 &copy;
-                <CurrentYear />
+                <CurrentYear />&nbsp;
                 Ashishya Barik. All rights reserved.
               </p>
             </div>

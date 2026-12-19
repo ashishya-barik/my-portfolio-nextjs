@@ -2,11 +2,17 @@ export default function Intro() {
   return (
     <>
       <div data-scroll-index="0" id="home">
-        <div className="hero-section px-5 py-8 md:p-8 bg-white dark:bg-nightBlack rounded-2xl lg:p-10 2xl:p-13">
-          <div className="inline-flex items-center gap-2 px-4 py-2 text-xs tracking-wide text-black dark:text-white border lg:px-5 section-name border-platinum dark:border-greyBlack200 rounded-4xl">
+        <div
+          className="hero-section relative overflow-hidden px-5 py-8 md:p-8 bg-white dark:bg-nightBlack rounded-2xl lg:p-10 2xl:p-13"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 68% 62% at 88% 36%, rgba(6, 148, 162, 0.28) 0%, rgba(11, 79, 92, 0.14) 45%, rgba(10, 14, 18, 0) 78%), linear-gradient(125deg, #0d1115 0%, #0a1418 52%, #072229 100%)",
+          }}
+        >
+          <div className="relative z-10 inline-flex items-center gap-2 px-4 py-2 text-xs tracking-wide text-black dark:text-white border lg:px-5 section-name border-platinum dark:border-greyBlack200 rounded-4xl">
             <i className="fal fa-home text-theme"></i> INTRODUCE
           </div>
-          <div className="items-center gap-6 hero-content md:flex xl:gap-10">
+          <div className="relative z-10 items-center gap-6 hero-content md:flex xl:gap-10">
             <div className="text-content pt-7 lg:pt-8 max-lg:max-w-[30rem]">
               <h1 className="text-[32px] lg:text-5xl xl:text-4xl 2xl:text-[40px] font-semibold text-black dark:text-white leading-1.27 lg:leading-1.27 xl:leading-1.27 2xl:leading-1.27 mb-4 lg:mb-5">
                 Transforming Business
@@ -40,7 +46,7 @@ export default function Intro() {
               <img src="/images/asu-black-white.webp" className="hidden dark:block" alt="Hero Image - Dark Mode" />
             </div>
           </div>
-          <div className="mb-2 mt-14 xl:mb-0 xl:mt-20">
+          <div className="relative z-10 mb-2 mt-14 xl:mb-0 xl:mt-20">
             <div className="items-center grid-cols-12 overflow-hidden md:grid">
               <div className="hidden col-span-2 md:inline-block">
                 <h6 className="font-medium text-black dark:text-white/80 text-sm md:max-w-[8rem] border-l border-theme pl-4">

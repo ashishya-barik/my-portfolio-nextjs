@@ -2,11 +2,17 @@ export default function Career() {
   return (
     <>
       <div data-scroll-index="3" id="career">
-        <div className="resume-section px-5 py-8 md:p-8 bg-white dark:bg-nightBlack rounded-2xl lg:p-10 2xl:p-13">
-          <div className="inline-flex items-center gap-2 px-4 py-2 text-xs tracking-wide text-black dark:text-white border lg:px-5 section-name border-platinum dark:border-greyBlack200 rounded-4xl">
+        <div
+          className="resume-section relative overflow-hidden px-5 py-8 md:p-8 bg-white dark:bg-nightBlack rounded-2xl lg:p-10 2xl:p-13"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 60% 60% at 100% 25%, rgba(6, 148, 162, 0.14) 0%, rgba(11, 79, 92, 0.06) 45%, rgba(10, 14, 18, 0) 75%), linear-gradient(to right, #0d1115 0%, #0b1115 55%, #09171c 100%)",
+          }}
+        >
+          <div className="relative z-10 inline-flex items-center gap-2 px-4 py-2 text-xs tracking-wide text-black dark:text-white border lg:px-5 section-name border-platinum dark:border-greyBlack200 rounded-4xl">
             <i className="fal fa-folder-open text-theme"></i> Career
           </div>
-          <div className="mb-8 mt-7 md:my-10 section-title">
+          <div className="relative z-10 mb-8 mt-7 md:my-10 section-title">
             <h2 className="title text-[32px] md:text-4xl lg:text-5xl font-extralight text-black dark:text-white leading-1.27">
               Career <span className="font-semibold text-theme">Journey</span>
             </h2>
@@ -15,7 +21,7 @@ export default function Career() {
               contributing to organizational growth.
             </p>
           </div>
-          <div className="experience">
+          <div className="relative z-10 experience">
             <ul className="space-y-5 md:space-y-11 relative md:before:content-[''] md:before:absolute md:before:left-64 md:before:border-r md:before:border-platinum md:dark:before:border-metalBlack md:before:h-[calc(100%_-1.5rem)] md:before:top-1/2 md:before:-translate-y-1/2 *:p-5 *:border *:rounded-xl md:*:flex max-md:*:space-y-2 *:border-platinum dark:*:border-metalBlack md:*:border-0 md:*:p-0 md:*:rounded-none">
               <li>
                 <div className="flex items-center justify-between mb-5 md:w-64 md:block md:mb-0">
@@ -95,7 +101,7 @@ export default function Career() {
             </ul>
           </div>
           <br />
-          <div className="mb-8 mt-7 md:my-10 section-title">
+          <div className="relative z-10 mb-8 mt-7 md:my-10 section-title">
             <h2 className="title text-[32px] md:text-4xl lg:text-5xl font-extralight text-black dark:text-white leading-1.27">
               Academic <span className="font-semibold text-theme">Background</span>
             </h2>
@@ -105,7 +111,7 @@ export default function Career() {
               manage complex digital solutions.
             </p>
           </div>
-          <div className="experience">
+          <div className="relative z-10 experience">
             <ul className="space-y-5 md:space-y-11 relative md:before:content-[''] md:before:absolute md:before:left-64 md:before:border-r md:before:border-platinum md:dark:before:border-metalBlack md:before:h-[calc(100%_-1.5rem)] md:before:top-1/2 md:before:-translate-y-1/2 *:p-5 *:border *:rounded-xl md:*:flex max-md:*:space-y-2 *:border-platinum dark:*:border-metalBlack md:*:border-0 md:*:p-0 md:*:rounded-none">
               <li>
                 <div className="flex items-center justify-between mb-5 md:w-64 md:block md:mb-0">

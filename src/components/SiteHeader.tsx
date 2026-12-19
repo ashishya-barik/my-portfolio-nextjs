@@ -1,5 +1,16 @@
 import SidebarAvailability from "./SidebarAvailability";
 import RotatingWords from "./RotatingWords";
+
+const SIDEBAR_GRADIENT: React.CSSProperties = {
+  backgroundImage:
+    "radial-gradient(ellipse 65% 55% at 50% 0%, rgba(6, 148, 162, 0.14) 0%, rgba(11, 79, 92, 0.06) 45%, rgba(10, 14, 18, 0) 75%), linear-gradient(to bottom, #09171c 0%, #0b1115 55%, #0d1115 100%)",
+};
+
+const AVAILABILITY_CARD_GRADIENT: React.CSSProperties = {
+  backgroundImage:
+    "radial-gradient(ellipse 75% 70% at 100% 100%, rgba(6, 148, 162, 0.16) 0%, rgba(11, 79, 92, 0.07) 50%, rgba(10, 14, 18, 0) 80%), linear-gradient(to bottom right, #09171c 0%, #0b1115 55%, #0d1115 100%)",
+};
+
 export default function SiteHeader() {
   return (
     <>
@@ -24,7 +35,10 @@ export default function SiteHeader() {
           </svg>
         </button>
       </div>
-      <div className="mobile-menu fixed top-0 -right-full w-full max-w-mobilemenu bg-flashWhite dark:bg-nightBlack z-999 h-full xl:hidden transition-all duration-300 [&.is-menu-open]:right-0 py-12 px-8 overflow-y-scroll">
+      <div
+        className="mobile-menu fixed top-0 -right-full w-full max-w-mobilemenu bg-flashWhite dark:bg-nightBlack z-999 h-full xl:hidden transition-all duration-300 [&.is-menu-open]:right-0 py-12 px-8 overflow-y-scroll"
+        style={SIDEBAR_GRADIENT}
+      >
         <button
           className="absolute flex items-center justify-center w-9 h-9 text-sm text-white rounded-full close-menu top-4 right-4 bg-greyBlack"
           aria-label="Close Menu"
@@ -38,7 +52,10 @@ export default function SiteHeader() {
               <span className="w-5 text-black dark:text-white group-[&.active]:text-theme">
                 <i className="fal fa-home"></i>
               </span>{" "}
-              <span className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
+              <span
+                className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors"
+                style={{ whiteSpace: "nowrap" }}
+              >
                 Home
               </span>
             </a>
@@ -48,37 +65,114 @@ export default function SiteHeader() {
               <span className="w-5 text-black dark:text-white group-[&.active]:text-theme">
                 <i className="fal fa-user"></i>
               </span>{" "}
-              <span className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
+              <span
+                className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors"
+                style={{ whiteSpace: "nowrap" }}
+              >
                 About
               </span>
             </a>
           </li>
           <li data-scroll-nav="2" className="relative group">
-            <a href="#expertise" className="flex items-center space-x-2 group">
+            <a href="#career" className="flex items-center space-x-2 group">
+              <span className="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                <i className="fal fa-file-alt"></i>
+              </span>{" "}
+              <span
+                className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors"
+                style={{ whiteSpace: "nowrap" }}
+              >
+                Career
+              </span>
+            </a>
+          </li>
+          <li data-scroll-nav="3" className="relative group">
+            <a href="#service" className="flex items-center space-x-2 group">
               <span className="w-5 text-black dark:text-white group-[&.active]:text-theme">
                 <i className="fal fa-briefcase"></i>
               </span>{" "}
-              <span className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
+              <span
+                className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors"
+                style={{ whiteSpace: "nowrap" }}
+              >
                 Expertise
               </span>
             </a>
           </li>
           <li data-scroll-nav="4" className="relative group">
-            <a href="#career" className="flex items-center space-x-2 group">
+            <a href="#tech-stack" className="flex items-center space-x-2 group">
               <span className="w-5 text-black dark:text-white group-[&.active]:text-theme">
-                <i className="fal fa-file-alt"></i>
+                <i className="fal fa-layer-group"></i>
               </span>{" "}
-              <span className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
-                Career
+              <span
+                className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors"
+                style={{ whiteSpace: "nowrap" }}
+              >
+                Tech Stack
+              </span>
+            </a>
+          </li>
+          <li data-scroll-nav="5" className="relative group">
+            <a href="#certificates" className="flex items-center space-x-2 group">
+              <span className="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                <i className="fal fa-award"></i>
+              </span>{" "}
+              <span
+                className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors"
+                style={{ whiteSpace: "nowrap" }}
+              >
+                Certificates
+              </span>
+            </a>
+          </li>
+          <li data-scroll-nav="6" className="relative group">
+            <a href="#top-projects" className="flex items-center space-x-2 group">
+              <span className="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                <i className="fal fa-rocket"></i>
+              </span>{" "}
+              <span
+                className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors"
+                style={{ whiteSpace: "nowrap" }}
+              >
+                Projects
+              </span>
+            </a>
+          </li>
+          <li data-scroll-nav="7" className="relative group">
+            <a href="#passion-projects" className="flex items-center space-x-2 group">
+              <span className="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                <i className="fal fa-lightbulb"></i>
+              </span>{" "}
+              <span
+                className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors"
+                style={{ whiteSpace: "nowrap" }}
+              >
+                Passion Projects
               </span>
             </a>
           </li>
           <li data-scroll-nav="8" className="relative group">
+            <a href="#plugins" className="flex items-center space-x-2 group">
+              <span className="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                <i className="fab fa-wordpress"></i>
+              </span>{" "}
+              <span
+                className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors"
+                style={{ whiteSpace: "nowrap" }}
+              >
+                Plugins
+              </span>
+            </a>
+          </li>
+          <li data-scroll-nav="9" className="relative group">
             <a href="#contact" className="flex items-center space-x-2 group">
               <span className="w-5 text-black dark:text-white group-[&.active]:text-theme">
                 <i className="fal fa-envelope"></i>
               </span>{" "}
-              <span className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
+              <span
+                className="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors"
+                style={{ whiteSpace: "nowrap" }}
+              >
                 Contact
               </span>
             </a>
@@ -129,7 +223,10 @@ export default function SiteHeader() {
         </div>
       </div>
       <div className="w-full mx-auto minfo__sidebar__wrapper xl:fixed xl:top-1/2 xl:left-4 2xl:left-14 xl:-translate-y-1/2 md:max-w-sidebar xl:max-2xl:max-w-xs z-999">
-        <div className="p-3 max-xl:mb-3 overflow-hidden minfo__sidebar bg-white dark:bg-nightBlack rounded-2xl">
+        <div
+          className="p-3 max-xl:mb-3 overflow-hidden minfo__sidebar bg-white dark:bg-nightBlack rounded-2xl"
+          style={SIDEBAR_GRADIENT}
+        >
           <div className="mx-4 mt-12 text-center user-info lg:mx-6">
             <a
               href="/"
@@ -161,7 +258,8 @@ export default function SiteHeader() {
               </li>
             </ul>
           </div>
-          <div className="px-4 py-5 lg:py-6 lg:px-6 rounded-2xl md:px-8 bg-flashWhite dark:bg-metalBlack">
+          <div className="relative overflow-hidden px-4 py-5 lg:py-6 lg:px-6 rounded-2xl md:px-8 bg-flashWhite dark:bg-metalBlack"
+            style={AVAILABILITY_CARD_GRADIENT} >
             <SidebarAvailability />
             <div className="mt-6">
               <a

@@ -1,13 +1,20 @@
 import CountUp from "../CountUp";
+
 export default function About() {
   return (
     <>
       <div data-scroll-index="1" id="about">
-        <div className="about-section px-5 py-8 md:p-8 bg-white dark:bg-nightBlack rounded-2xl lg:p-10 2xl:p-13">
-          <div className="inline-flex items-center gap-2 px-4 py-2 text-xs tracking-wide text-black dark:text-white border lg:px-5 section-name border-platinum dark:border-greyBlack200 rounded-4xl">
+        <div
+          className="about-section relative overflow-hidden px-5 py-8 md:p-8 bg-white dark:bg-nightBlack rounded-2xl lg:p-10 2xl:p-13"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 60% 60% at 100% 36%, rgba(6, 148, 162, 0.14) 0%, rgba(11, 79, 92, 0.06) 45%, rgba(10, 14, 18, 0) 75%), linear-gradient(to left, #0d1115 0%, #0b1115 55%, #09171c 100%)",
+          }}
+        >
+          <div className="relative z-10 inline-flex items-center gap-2 px-4 py-2 text-xs tracking-wide text-black dark:text-white border lg:px-5 section-name border-platinum dark:border-greyBlack200 rounded-4xl">
             <i className="fal fa-user text-theme"></i> ABOUT ME
           </div>
-          <div className="mt-7 md:mt-10 section-title">
+          <div className="relative z-10 mt-7 md:mt-10 section-title">
             <h2 className="title text-[32px] md:text-4xl lg:text-5xl font-extralight text-black dark:text-white leading-1.27">
               About <span className="font-semibold text-theme">Me</span>
             </h2>
@@ -17,23 +24,7 @@ export default function About() {
               deliver creative and exclusive digital experiences.
             </p>
           </div>
-          <div className="mt-6 section-content">
-            {/* <div className="inline-flex flex-wrap items-center gap-2 mb-5 text-sm md:gap-4 *:inline-block *:px-3.5 *:py-2 *:transition *:duration-300 *:border *:border-dashed *:text-black dark:*:text-white/70 *:border-platinum dark:*:border-greyBlack *:rounded-3xl md:*:px-5 md:*:py-2">
-              <a className="hover:text-theme dark:hover:text-white">PayloadCMS</a>{" "}
-              <a className="hover:text-theme dark:hover:text-white">Next.js</a>{" "}
-              <a className="hover:text-theme dark:hover:text-white">Laravel</a>{" "}
-              <a className="hover:text-theme dark:hover:text-white">WordPress</a>{" "}
-              <a className="hover:text-theme dark:hover:text-white">JQuery</a>{" "}
-              <a className="hover:text-theme dark:hover:text-white">Javascript</a>{" "}
-              <a className="hover:text-theme dark:hover:text-white">Tailwind UI & CSS</a>{" "}
-              <a className="hover:text-theme dark:hover:text-white">Bootstrap</a>{" "}
-              <a className="hover:text-theme dark:hover:text-white">MongoDB</a>{" "}
-              <a className="hover:text-theme dark:hover:text-white">MySQL</a>{" "}
-              <a className="hover:text-theme dark:hover:text-white">PostgreSQL</a>{" "}
-              <a className="hover:text-theme dark:hover:text-white">Postman</a>{" "}
-              <a className="hover:text-theme dark:hover:text-white">GraphQL</a>{" "}
-              <a className="hover:text-theme dark:hover:text-white">AWS</a>
-            </div> */}
+          <div className="relative z-10 mt-6 section-content">
             <ul className="grid mt-4 mb-10 text-sm lg:mt-6 md:grid-cols-2 gap-x-8 gap-y-3 *:flex *:items-center">
               <li>
                 <span className="flex-[0_0_6rem]">Phone</span> <span className="flex-[0_0_2rem]">:</span>{" "}

@@ -2,7 +2,18 @@
 
 import { useEffect } from "react";
 
-const SECTION_IDS = ["home", "about", "career", "service", "contact"];
+const SECTION_IDS = [
+  "home",
+  "about",
+  "career",
+  "service",
+  "tech-stack",
+  "certificates",
+  "top-projects",
+  "passion-projects",
+  "plugins",
+  "contact",
+];
 
 /**
  * Replaces the jQuery bits of js/script.js that worked on the server-rendered markup:
@@ -40,18 +51,21 @@ export default function SiteBehaviors() {
         const section = document.querySelector(hash);
         if (section) {
           e.preventDefault();
-          window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
+          // below xl the fixed top bar covers the page top, so leave room for it
+          const offset = window.innerWidth < 1280 ? 72 : 0;
+          window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
         }
       }
     };
 
     // ---------- scroll-spy ----------
     const onScroll = () => {
-      const middle = window.innerHeight / 2;
+      // a section becomes "active" once its top passes this line near the top of the screen
+      const line = Math.min(160, window.innerHeight * 0.3);
       let active = SECTION_IDS[0];
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= middle) active = id;
+        if (el && el.getBoundingClientRect().top <= line) active = id;
       }
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       if (atBottom) active = SECTION_IDS[SECTION_IDS.length - 1];

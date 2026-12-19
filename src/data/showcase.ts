@@ -9,8 +9,8 @@ export type LinkItem = { title: string; url: string; target?: string; logo?: str
 
 // Put your certificate images in /public/images/certificates/ and list them here.
 export const certificates: Certificate[] = [
-  { src: "/images/certificates/placeholder-certificate.svg", alt: "Certificate 1" },
-  { src: "/images/certificates/placeholder-certificate.svg", alt: "Certificate 2" },
+  { src: "/images/certificates/Certificate-20-07-26.png", alt: "Certificate 1" },
+  { src: "/images/certificates/Certificate-12-10-26.webp", alt: "Certificate 2" },
   { src: "/images/certificates/placeholder-certificate.svg", alt: "Certificate 3" },
 ];
 
