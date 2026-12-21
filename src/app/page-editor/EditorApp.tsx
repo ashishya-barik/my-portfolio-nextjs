@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { CLIENT_IDLE_MINUTES, CLIENT_WARNING_SECONDS } from "@/lib/sessionConfig";
-import type { Content, LinkItem } from "@/lib/types";
+import type { Content, LinkItem, Message } from "@/lib/types";
+import MessagesPanel from "./MessagesPanel";
 import "./editor.css";
 
 // ---------------------------------------------------------------------------
@@ -20,7 +21,8 @@ type TabKey =
   | "topRatedProjects"
   | "passionProjects"
   | "wordpressPlugins"
-  | "contact";
+  | "contact"
+  | "messages";
 
 const TABS: { key: TabKey; label: string; icon: string; pill: string; lead: string; accent: string; help: string }[] = [
   {
@@ -122,6 +124,15 @@ const TABS: { key: TabKey; label: string; icon: string; pill: string; lead: stri
     accent: "Me.",
     help: "The text and address in the contact section.",
   },
+  {
+    key: "messages",
+    label: "Messages",
+    icon: "fal fa-inbox",
+    pill: "CONTACT FORM",
+    lead: "Contact",
+    accent: "Messages",
+    help: "Messages sent through the contact form on your website. They are saved here even if the email notification fails.",
+  },
 ];
 
 // which parts of the saved data belong to which section (used for the "unsaved" dots)
@@ -137,6 +148,7 @@ const TAB_KEYS: Record<TabKey, (keyof Content)[]> = {
   passionProjects: ["passionProjects"],
   wordpressPlugins: ["wordpressPlugins"],
   contact: ["contact"],
+  messages: [],
 };
 
 const ICONS: [string, string][] = [
@@ -569,6 +581,25 @@ export default function EditorApp({ initial }: { initial: Content }) {
   const lastActive = useRef(Date.now());
   const lastPing = useRef(Date.now());
   const skipUnloadWarning = useRef(false);
+  const [messages, setMessages] = useState<Message[] | null>(null);
+  const unread = messages ? messages.filter((m) => m.status === "new").length : 0;
+
+  // contact-form messages: load now, then check for new ones once a minute
+  const loadMessages = useCallback(async () => {
+    try {
+      const res = await fetch("/api/editor/messages");
+      if (res.status === 401) return router.refresh();
+      if (!res.ok) return;
+      setMessages((await res.json()).messages);
+    } catch {
+      /* offline - try again at the next check */
+    }
+  }, [router]);
+  useEffect(() => {
+    loadMessages();
+    const timer = setInterval(loadMessages, 60_000);
+    return () => clearInterval(timer);
+  }, [loadMessages]);
 
   const dirty = JSON.stringify(content) !== JSON.stringify(saved);
   const tabChanged = (key: TabKey) =>
@@ -772,6 +803,11 @@ export default function EditorApp({ initial }: { initial: Content }) {
               <span className="pe-nav-step">{String(i + 1).padStart(2, "0")}</span>
               <i className={t.icon}></i>
               <span className="pe-nav-label">{t.label}</span>
+              {t.key === "messages" && unread > 0 && (
+                <span className="pe-badge" title="New messages">
+                  {unread}
+                </span>
+              )}
               {tabChanged(t.key) && <span className="pe-dot" title="Unsaved changes"></span>}
             </button>
           ))}
@@ -1265,6 +1301,9 @@ export default function EditorApp({ initial }: { initial: Content }) {
             {tab === "topRatedProjects" && linkTab("topRatedProjects", "project")}
             {tab === "passionProjects" && linkTab("passionProjects", "project")}
             {tab === "wordpressPlugins" && linkTab("wordpressPlugins", "plugin")}
+
+            {/* ===================== 12. MESSAGES (contact form) ===================== */}
+            {tab === "messages" && <MessagesPanel messages={messages} reload={loadMessages} onError={fail} />}
 
             {/* ===================== 11. CONTACT ===================== */}
             {tab === "contact" && (

@@ -56,3 +56,15 @@ export type Content = {
   jobs: Job[];
   education: Education[];
 };
+
+// ---- messages sent through the contact form (kept separate from the website content) ----
+export type MessageStatus = "new" | "read" | "replied";
+export type Message = {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  createdAt: string; // ISO date
+  status: MessageStatus;
+  emailSent: boolean | null; // did the e-mail notification go out? (null = not tried yet)
+};
