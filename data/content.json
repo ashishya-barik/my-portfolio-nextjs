@@ -1,4 +1,80 @@
 {
+  "profile": {
+    "name": "Ashishya Barik",
+    "titles": [
+      "Sr. Software Engineer",
+      "Full-Stack Developer",
+      "Freelancer"
+    ],
+    "photo": "/images/self-7.webp",
+    "residence": "Bhubaneswar, Odisha, India",
+    "githubUsername": "ashishya-barik",
+    "phone": "+91 7377266338",
+    "email": "aashishya.barik@gmail.com",
+    "whatsapp": "917377266338",
+    "cv": "/ashishya-barik-6-8-26.pdf",
+    "linkedin": "https://www.linkedin.com/in/ashishyabarik/",
+    "x": "https://x.com/BarikAshishya",
+    "instagram": "https://www.instagram.com/ashis_malati_kumar/",
+    "facebook": "https://www.facebook.com/fb.ashishya",
+    "availabilityText": "Open to freelance roles and projects."
+  },
+  "intro": {
+    "headline": "Transforming Business",
+    "headlineAccent": "Needs into Digital Success Stories",
+    "leadWord": "Passionate",
+    "text": "about crafting seamless digital experiences that blend creativity, performance, and functionality.",
+    "highlights": [
+      "Let’s Work Together",
+      "Open for Full-Time Collaboration"
+    ],
+    "buttonText": "Get a quote today!",
+    "heroImage": "/images/asu-black-white.webp",
+    "trustedLabel": "Trusted companies",
+    "companies": [
+      {
+        "src": "/images/trust-logo/andolasoft.svg",
+        "alt": "Andolasoft"
+      },
+      {
+        "src": "/images/trust-logo/ajatus-logo.svg",
+        "alt": "Ajatus"
+      },
+      {
+        "src": "/images/trust-logo/sims.png",
+        "alt": "SIMS"
+      },
+      {
+        "src": "/images/trust-logo/quantaskill.png",
+        "alt": "Quantaskill"
+      },
+      {
+        "src": "/images/trust-logo/WebGiant.png",
+        "alt": "WebGiant"
+      },
+      {
+        "src": "/images/trust-logo/rsabhisek.png",
+        "alt": "RS Abhisek"
+      },
+      {
+        "src": "/images/trust-logo/q-logo.webp",
+        "alt": "Qtonix"
+      },
+      {
+        "src": "/images/trust-logo/kasa-logo.webp",
+        "alt": "Kasa Hospital"
+      }
+    ]
+  },
+  "about": {
+    "paragraph": "Hi, my name is Ashishya Barik For the past 5 years, I’ve spent most of my time designing, developing, and managing websites, constantly pushing boundaries to deliver creative and exclusive digital experiences.",
+    "languages": "English, Hindi, & Odia"
+  },
+  "contact": {
+    "paragraph": "I design products that are more than pretty. I make them shippable and usable, ttempor non mollit dolor et do aute",
+    "address": "1082, Satya Vihar, Bhubaneswer, Odisha, India, Pin- 751010",
+    "mapUrl": "https://maps.app.goo.gl/aEyEfZCDkQcQwQsf7"
+  },
   "certificates": [
     {
       "src": "/images/certificates/Certificate-20-07-26.png",
@@ -15,14 +91,65 @@
   ],
   "topRatedProjects": [
     {
-      "title": "Hisaab",
-      "url": "https://hisaab-nu-three.vercel.app/"
+      "title": "Himalaya USA",
+      "url": "https://www.himalayanusa.com/",
+      "logo": "/media/a849cfe5e33aacaac8c994a0.jpg"
+    },
+    {
+      "title": "Brophy Bookings",
+      "url": "https://www.brophybookings.com/",
+      "logo": "/media/a847b4b3a4baa41f65b4a08a.png"
+    },
+    {
+      "title": "CrmLeaf",
+      "url": "https://www.crmleaf.app/",
+      "logo": "/media/5369328f6b6ac4e263eab354.png"
+    },
+    {
+      "title": "OConstruction",
+      "url": "https://www.oconstruction.io/",
+      "logo": "/media/6277304d406edc5561cd40b9.svg"
+    },
+    {
+      "title": "MyPF Software",
+      "url": "https://mypfsoftware.com/",
+      "logo": "/media/a7d50dcd4e78abd9789a351a.webp"
+    },
+    {
+      "title": "Orangescrum Helpdesk",
+      "url": "https://helpdesk.orangescrum.com/",
+      "logo": "/media/a13e985826ee81204fca42cc.webp"
+    },
+    {
+      "title": "Empathics",
+      "url": "https://empathics.co.uk/",
+      "logo": "/media/f53001e55aca687a8c787a82.png"
+    },
+    {
+      "title": "Archid Builders",
+      "url": "https://www.archidbuilders.com/",
+      "logo": "/media/5109d1b39741538f805eda64.webp"
+    },
+    {
+      "title": "Dravya Discovery",
+      "url": "https://dravya-discovery.com/",
+      "logo": "/media/1d93ef9bc1662454728f6ce4.png"
+    },
+    {
+      "title": "Permitflow",
+      "url": "https://permitflow.ca/",
+      "logo": "/media/92de5b361362435fc541c3e8.webp"
     }
   ],
   "passionProjects": [
     {
       "title": "Hisaab",
       "url": "https://hisaab-nu-three.vercel.app/"
+    },
+    {
+      "title": "Kasa Hospitals",
+      "url": "https://kasahospitals.com/",
+      "logo": "/media/43c855007aa2570106903771.webp"
     }
   ],
   "wordpressPlugins": [
