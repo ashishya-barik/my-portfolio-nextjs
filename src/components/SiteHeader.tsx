@@ -1,3 +1,5 @@
+import { getContent } from "@/lib/content";
+import { profileLinks } from "@/lib/profile";
 import SidebarAvailability from "./SidebarAvailability";
 import RotatingWords from "./RotatingWords";
 
@@ -11,13 +13,15 @@ const AVAILABILITY_CARD_GRADIENT: React.CSSProperties = {
     "radial-gradient(ellipse 75% 70% at 100% 100%, rgba(6, 148, 162, 0.16) 0%, rgba(11, 79, 92, 0.07) 50%, rgba(10, 14, 18, 0) 80%), linear-gradient(to bottom right, #09171c 0%, #0b1115 55%, #0d1115 100%)",
 };
 
-export default function SiteHeader() {
+export default async function SiteHeader() {
+  const { profile } = await getContent();
+  const links = profileLinks(profile);
   return (
     <>
       <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-2 px-3 bg-white/10 mobile-menu-bar sm:px-6 backdrop-blur-md xl:hidden">
         <div className="text-lg font-medium name">
           <a href="/" className="flex items-center gap-2 text-black dark:text-white">
-            <img src="/images/ab-logo.png" className="cstm-logo" alt="Ashishya Barik" /> <span>Ashishya Barik</span>
+            <img src="/images/ab-logo.png" className="cstm-logo" alt={profile.name} /> <span>{profile.name}</span>
           </a>
         </div>
         <button
@@ -182,42 +186,22 @@ export default function SiteHeader() {
         <br />
         <div className="mb-4 font-medium text-black dark:text-white menu-title text-md">Get in Touch</div>
         <div className="flex items-center space-x-4 social-icons *:flex">
-          <a
-            href="https://github.com/ashishya-barik"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Share with GitHub"
-          >
+          <a href={links.githubUrl} target="_blank" rel="noopener noreferrer" title="Share with GitHub">
             <i className="fab fa-github"></i>
           </a>{" "}
-          <a
-            href="https://www.linkedin.com/in/ashishyabarik/"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Share with LinkedIn"
-          >
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" title="Share with LinkedIn">
             <i className="fab fa-linkedin-in"></i>
           </a>{" "}
-          <a href="https://x.com/BarikAshishya" target="_blank" rel="noopener noreferrer" title="Share with Twitter">
+          <a href={profile.x} target="_blank" rel="noopener noreferrer" title="Share with Twitter">
             <i className="fab fa-twitter"></i>
           </a>{" "}
-          <a
-            href="https://www.instagram.com/ashis_malati_kumar"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Share with Instagram"
-          >
+          <a href={profile.instagram} target="_blank" rel="noopener noreferrer" title="Share with Instagram">
             <i className="fab fa-instagram"></i>
           </a>{" "}
-          <a
-            href="https://www.facebook.com/fb.ashishya"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Share with Facebook"
-          >
+          <a href={profile.facebook} target="_blank" rel="noopener noreferrer" title="Share with Facebook">
             <i className="fab fa-facebook"></i>
           </a>{" "}
-          <a href="https://wa.me/917377266338" target="_blank" rel="noopener noreferrer" title="Share with WhatsApp">
+          <a href={links.whatsappUrl} target="_blank" rel="noopener noreferrer" title="Share with WhatsApp">
             <i className="fab fa-whatsapp"></i>
           </a>
         </div>
@@ -232,38 +216,40 @@ export default function SiteHeader() {
               href="/"
               className="w-36 h-36 mb-2.5 block mx-auto border-6 border-platinum dark:border-[#2f2f2f] overflow-hidden rounded-full *:w-full *:h-full *:rounded-full"
             >
-              <img
-                src="/images/self-7.webp"
-                className="hidden dark:block "
-                alt="Ashishya Barik"
-                style={{ height: "auto" }}
-              />
+              <img src={profile.photo} className="hidden dark:block " alt={profile.name} style={{ height: "auto" }} />
             </a>
-            <h6 className="mb-1 text-lg font-semibold text-black dark:text-white name">Ashishya Barik</h6>
-            <RotatingWords words={["Sr. Software Engineer", "Full-Stack Developer", "Freelancer"]} />
+            <h6 className="mb-1 text-lg font-semibold text-black dark:text-white name">{profile.name}</h6>
+            <RotatingWords words={profile.titles} />
           </div>
           <div className="pt-6 mx-4 border-t lg:mx-6 user-meta-info md:mx-7 my-7 border-platinum dark:border-metalBlack">
             <ul className="space-y-3 *:flex *:text-sm">
               <li>
                 <span className="flex-1 font-medium text-black dark:text-white">Residence:</span>{" "}
-                <span>Bhubaneswar, Odisha, India</span>
+                <span>{profile.residence}</span>
               </li>
               <li>
                 <span className="flex-1 font-medium text-black dark:text-white">GitHub:</span>{" "}
                 <span>
-                  <a href="https://github.com/ashishya-barik" target="_blank" rel="noopener noreferrer">
-                    github.com/ashishya-barik
+                  <a href={links.githubUrl} target="_blank" rel="noopener noreferrer">
+                    {links.githubLabel}
                   </a>
                 </span>
               </li>
             </ul>
           </div>
-          <div className="relative overflow-hidden px-4 py-5 lg:py-6 lg:px-6 rounded-2xl md:px-8 bg-flashWhite dark:bg-metalBlack"
-            style={AVAILABILITY_CARD_GRADIENT} >
-            <SidebarAvailability />
+          <div
+            className="relative overflow-hidden px-4 py-5 lg:py-6 lg:px-6 rounded-2xl md:px-8 bg-flashWhite dark:bg-metalBlack"
+            style={AVAILABILITY_CARD_GRADIENT}
+          >
+            <SidebarAvailability
+              phone={profile.phone}
+              email={profile.email}
+              whatsapp={profile.whatsapp}
+              text={profile.availabilityText}
+            />
             <div className="mt-6">
               <a
-                href="/ashishya-barik-6-8-26.pdf"
+                href={profile.cv}
                 download
                 target="_blank"
                 rel="noopener noreferrer"

@@ -1,3 +1,5 @@
+import { getContent } from "@/lib/content";
+import { profileLinks } from "@/lib/profile";
 const css = `
 @media (max-height: 760px) {
   .minfo__nav__wrapper { gap: 6px !important; padding-top: 8px !important; padding-bottom: 8px !important; }
@@ -6,7 +8,9 @@ const css = `
 }
 `;
 
-export default function NavRail() {
+export default async function NavRail() {
+  const { profile } = await getContent();
+  const links = profileLinks(profile);
   return (
     <>
       <style>{css}</style>
@@ -139,7 +143,7 @@ export default function NavRail() {
           </button>
           <div className="absolute bottom-0 flex items-center invisible px-5 py-6 space-x-3 transition-all duration-300 -translate-y-1/2 opacity-0 social-icons top-1/2 bg-white dark:bg-nightBlack rounded-4xl right-6 group-hover:opacity-100 group-hover:visible group-hover:right-10 -z-1 *:flex *:transition *:duration-200">
             <a
-              href="https://github.com/ashishya-barik"
+              href={links.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-theme"
@@ -148,7 +152,7 @@ export default function NavRail() {
               <i className="fab fa-github"></i>
             </a>{" "}
             <a
-              href="https://www.linkedin.com/in/ashishyabarik/"
+              href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-theme"
@@ -156,17 +160,11 @@ export default function NavRail() {
             >
               <i className="fab fa-linkedin-in"></i>
             </a>{" "}
-            <a
-              href="https://x.com/BarikAshishya"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-theme"
-              title="X"
-            >
+            <a href={profile.x} target="_blank" rel="noopener noreferrer" className="hover:text-theme" title="X">
               <i className="fab fa-twitter"></i>
             </a>{" "}
             <a
-              href="https://www.instagram.com/ashis_malati_kumar/"
+              href={profile.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-theme"
@@ -175,7 +173,7 @@ export default function NavRail() {
               <i className="fab fa-instagram"></i>
             </a>{" "}
             <a
-              href="https://www.facebook.com/fb.ashishya"
+              href={profile.facebook}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-theme"
@@ -184,7 +182,7 @@ export default function NavRail() {
               <i className="fab fa-facebook-f"></i>
             </a>{" "}
             <a
-              href="https://wa.me/917377266338"
+              href={links.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-theme"

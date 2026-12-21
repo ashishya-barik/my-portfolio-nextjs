@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Certificate } from "@/data/showcase";
+import type { Certificate } from "@/lib/types";
 
 // Image-only grid. Click an image to view it large; Esc / click outside to close, arrow keys to browse.
 export default function CertificateGallery({ items }: { items: Certificate[] }) {

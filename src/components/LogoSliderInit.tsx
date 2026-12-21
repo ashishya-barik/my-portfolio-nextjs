@@ -13,6 +13,7 @@ export default function LogoSliderInit() {
     let cancelled = false;
 
     const start = () => {
+      if (!document.querySelector(".logo-slider .swiper")) return;
       const Swiper = (window as unknown as { Swiper?: SwiperCtor }).Swiper;
       if (cancelled || !Swiper) return;
       slider = new Swiper(".logo-slider .swiper", {

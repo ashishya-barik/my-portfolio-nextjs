@@ -1,30 +1,9 @@
+import { getContent } from "@/lib/content";
+
 // ---------------------------------------------------------------------------
-// "Tech Stack" section. Edit the categories / skills below.
+// "Tech Stack" section. Content comes from the page editor (/page-editor).
 // `icon` is any Font Awesome class, e.g. "fal fa-database".
 // ---------------------------------------------------------------------------
-const categories = [
-  {
-    icon: "fal fa-browser",
-    title: "Frontend",
-    skills: ["Next.js", "JavaScript", "jQuery", "Tailwind UI & CSS", "Bootstrap"],
-  },
-  {
-    icon: "fal fa-server",
-    title: "Backend & APIs",
-    skills: ["Laravel", "REST APIs", "GraphQL", "Postman", "AWS"],
-  },
-  {
-    icon: "fal fa-th-large",
-    title: "CMS",
-    skills: ["WordPress", "PayloadCMS", "Shopify"],
-  },
-  {
-    icon: "fal fa-database",
-    title: "Database",
-    skills: ["MySQL", "PostgreSQL", "MongoDB"],
-  },
-];
-
 const css = `
 .ab-stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .ab-stack__tile { background: #27282a; border: 1px solid #333; border-radius: 16px; padding: 20px; transition: border-color 0.3s, background 0.3s; }
@@ -36,7 +15,8 @@ const css = `
 @media (max-width: 700px) { .ab-stack { grid-template-columns: 1fr; } }
 `;
 
-export default function TechStack() {
+export default async function TechStack() {
+  const { techStack: categories } = await getContent();
   return (
     <div id="tech-stack">
       <style>{css}</style>

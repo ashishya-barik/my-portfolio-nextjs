@@ -1,5 +1,6 @@
 import CertificateGallery from "../CertificateGallery";
-import { certificates, passionProjects, topRatedProjects, wordpressPlugins, type LinkItem } from "@/data/showcase";
+import { getContent } from "@/lib/content";
+import type { LinkItem } from "@/lib/types";
 
 const hostOf = (url: string) => {
   try {
@@ -31,16 +32,7 @@ const REVERSE_SECTION_GRADIENT: React.CSSProperties = {
 };
 
 // Same card / heading markup as the About, Career and Services sections.
-function Section({
-  id,
-  icon,
-  label,
-  lead,
-  accent,
-  subtitle,
-  reverseGradient = false,
-  children,
-}: SectionProps) {
+function Section({ id, icon, label, lead, accent, subtitle, reverseGradient = false, children }: SectionProps) {
   return (
     <div id={id}>
       <div
@@ -97,7 +89,8 @@ function LinkGrid({ items }: { items: LinkItem[] }) {
   );
 }
 
-export default function Showcase() {
+export default async function Showcase() {
+  const { certificates, topRatedProjects, passionProjects, wordpressPlugins } = await getContent();
   return (
     <>
       {certificates.length > 0 && (

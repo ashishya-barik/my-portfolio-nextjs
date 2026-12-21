@@ -1,29 +1,10 @@
+import { getContent } from "@/lib/content";
+
 // ---------------------------------------------------------------------------
 // "Areas of Expertise" section (bento grid).
-// Edit the lists below to add, remove, reword or reorder cards.
+// The cards come from the page editor (/page-editor) - no need to edit code to change them.
 // `icon` is any Font Awesome class, e.g. "fal fa-code".
 // ---------------------------------------------------------------------------
-const featured = {
-  icon: "fal fa-code",
-  title: "Web Development",
-  text: "Fast, scalable, user-friendly websites tailored to your business goals.",
-  tags: ["Next.js", "Laravel", "Tailwind", "JavaScript"],
-};
-
-const items = [
-  { icon: "fal fa-plug", title: "Plugin & Extension Development", text: "Custom plugins & add-ons" },
-  { icon: "fal fa-shopping-cart", title: "E-Commerce", text: "Shopify & custom stores" },
-  { icon: "fal fa-project-diagram", title: "API Development", text: "REST & GraphQL" },
-  { icon: "fal fa-database", title: "Database Management", text: "MySQL, Postgres, Mongo" },
-  { icon: "fal fa-layer-group", title: "Headless CMS", text: "PayloadCMS + Next.js" },
-  { icon: "fal fa-laptop-code", title: "Software Development", text: "Custom-built software" },
-  { icon: "fal fa-mobile-alt", title: "Mobile App Development", text: "Android & iOS apps" },
-  { icon: "fal fa-cloud", title: "Cloud & Deployment", text: "Hosting on AWS" },
-  { icon: "fal fa-server", title: "Server Transfer", text: "Safe server migration" },
-  { icon: "fal fa-globe", title: "Domain Renew & Change", text: "Renewals & DNS setup" },
-  { icon: "fal fa-palette", title: "UI/UX Design", text: "Intuitive, responsive and engaging interfaces" },
-];
-
 const css = `
 .ab-bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .ab-bento__tile { background: #27282a; border: 1px solid #333; border-radius: 16px; padding: 16px; transition: border-color 0.3s, background 0.3s, transform 0.3s; }
@@ -43,7 +24,8 @@ const css = `
 }
 `;
 
-export default function Services() {
+export default async function Services() {
+  const { expertiseFeatured: featured, expertise: items } = await getContent();
   return (
     <div data-scroll-index="2" id="service">
       <style>{css}</style>

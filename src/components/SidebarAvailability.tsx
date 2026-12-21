@@ -2,11 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-// ---- edit your contact details here ----
-const PHONE_DISPLAY = "+91 7377266338";
-const PHONE_TEL = "+917377266338";
-const EMAIL = "aashishya.barik@gmail.com";
-const WHATSAPP_NUMBER = "917377266338"; // country code + number, digits only
+// The contact details come from the page editor (Profile & Links). Edit the message below if you like.
 const WHATSAPP_TEXT = "Hi Ashishya, I found your portfolio and would like to talk.";
 
 // Styles for the live dot and the line icons (kept here so this file is self-contained).
@@ -24,7 +20,13 @@ const css = `
 @media (prefers-reduced-motion: reduce) { .ab-live__core, .ab-live__ring { animation: none; } }
 `;
 
-export default function SidebarAvailability() {
+type Props = { phone: string; email: string; whatsapp: string; text: string };
+
+export default function SidebarAvailability({ phone, email, whatsapp, text }: Props) {
+  const PHONE_DISPLAY = phone;
+  const PHONE_TEL = phone.replace(/[^\d+]/g, "");
+  const EMAIL = email;
+  const WHATSAPP_NUMBER = whatsapp;
   const [time, setTime] = useState("");
 
   // Live clock in India time. Rendered after mount so server and browser HTML always match.
@@ -51,7 +53,7 @@ export default function SidebarAvailability() {
         </span>
         Available for work
       </div>
-      <p className="ab-avail__text">Open to freelance roles and projects.</p>
+      <p className="ab-avail__text">{text}</p>
       <div className="ab-avail__time">
         <i className="fal fa-clock"></i>
         <span>Local time</span>

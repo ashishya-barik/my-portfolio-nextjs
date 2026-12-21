@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import CustomCursor from "@/components/CustomCursor";
-import Preloader from "@/components/Preloader";
+import SiteChrome from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   // TODO: the WordPress <title> came from Settings > General (not in the theme files). Edit as needed.
@@ -31,8 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href="/css/custom.css" />
       </head>
       <body className="relative custom_cursor">
-        <CustomCursor />
-        <Preloader />
+        <SiteChrome />
         {children}
       </body>
     </html>

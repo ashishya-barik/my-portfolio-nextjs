@@ -1,7 +1,11 @@
+import { getContent } from "@/lib/content";
+import { profileLinks } from "@/lib/profile";
 import ContactForm from "../ContactForm";
 import CurrentYear from "../CurrentYear";
 
-export default function Contact() {
+export default async function Contact() {
+  const { profile, contact } = await getContent();
+  const links = profileLinks(profile);
   return (
     <>
       <div data-scroll-index="8" id="contact">
@@ -19,10 +23,7 @@ export default function Contact() {
             <h2 className="title text-[32px] md:text-4xl lg:text-5xl font-extralight text-black dark:text-white leading-1.27">
               Contact <span className="font-semibold text-theme">Me.</span>
             </h2>
-            <p className="mt-3.5 md:mt-5 subtitle max-w-sectionTitle">
-              I design products that are more than pretty. I make them shippable and usable, ttempor non mollit dolor et
-              do aute
-            </p>
+            <p className="mt-3.5 md:mt-5 subtitle max-w-sectionTitle">{contact.paragraph}</p>
           </div>
           <div className="relative z-10 grid gap-12 mt-8 mb-10 md:my-12 md:grid-cols-12">
             <div className="md:col-span-5">
@@ -40,8 +41,8 @@ export default function Contact() {
                   <div className="flex-1">
                     <h6 className="text-lg text-black dark:text-white">Location</h6>
                     <p className="text-sm">
-                      <a href="https://maps.app.goo.gl/aEyEfZCDkQcQwQsf7" target="_blank" rel="noopener noreferrer">
-                        1082, Satya Vihar, Bhubaneswer, Odisha, India, Pin- 751010
+                      <a href={contact.mapUrl || undefined} target="_blank" rel="noopener noreferrer">
+                        {contact.address}
                       </a>
                     </p>
                   </div>
@@ -69,7 +70,7 @@ export default function Contact() {
                   <div className="flex-1">
                     <h6 className="text-lg text-black dark:text-white">E-mail</h6>
                     <p className="text-sm">
-                      <a href="mailto:aashishya.barik@gmail.com">aashishya.barik@gmail.com</a>
+                      <a href={links.mailHref}>{profile.email}</a>
                     </p>
                   </div>
                 </li>
@@ -97,7 +98,7 @@ export default function Contact() {
                   <div className="flex-1">
                     <h6 className="text-lg text-black dark:text-white">Phone</h6>
                     <p className="text-sm">
-                      <a href="tel:+91 7377266338">+91 7377266338</a>
+                      <a href={links.telHref}>{profile.phone}</a>
                     </p>
                   </div>
                 </li>
@@ -109,51 +110,36 @@ export default function Contact() {
           </div>
           <div className="relative z-10 site-footer">
             <div className="footer-socials">
-              <a href="https://github.com/ashishya-barik" target="_blank" rel="noopener noreferrer" title="GitHub">
+              <a href={links.githubUrl} target="_blank" rel="noopener noreferrer" title="GitHub">
                 <i className="fab fa-github"></i>
               </a>{" "}
-              <a
-                href="https://www.linkedin.com/in/ashishyabarik/"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Linkedin"
-              >
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" title="Linkedin">
                 <i className="fab fa-linkedin-in"></i>
               </a>{" "}
-              <a
-                href="https://x.com/BarikAshishya"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="X"
-                className="footer-x-icon"
-              >
+              <a href={profile.x} target="_blank" rel="noopener noreferrer" title="X" className="footer-x-icon">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
               </a>{" "}
-              <a
-                href="https://www.instagram.com/ashis_malati_kumar/"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Instagram"
-              >
+              <a href={profile.instagram} target="_blank" rel="noopener noreferrer" title="Instagram">
                 <i className="fab fa-instagram"></i>
               </a>{" "}
-              <a href="https://www.facebook.com/fb.ashishya" target="_blank" rel="noopener noreferrer" title="Facebook">
+              <a href={profile.facebook} target="_blank" rel="noopener noreferrer" title="Facebook">
                 <i className="fab fa-facebook-f"></i>
               </a>{" "}
-              <a href="https://wa.me/917377266338" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+              <a href={links.whatsappUrl} target="_blank" rel="noopener noreferrer" title="WhatsApp">
                 <i className="fab fa-whatsapp"></i>
               </a>
             </div>
             <div className="footer-logo">
-              <img src="/images/ab-logo.png" alt="Ashishya Barik" />
+              <img src="/images/ab-logo.png" alt={profile.name} />
             </div>
             <div className="footer-copyright">
               <p>
                 &copy;
-                <CurrentYear />&nbsp;
-                Ashishya Barik. All rights reserved.
+                <CurrentYear />
+                &nbsp;
+                {profile.name}. All rights reserved.
               </p>
             </div>
           </div>

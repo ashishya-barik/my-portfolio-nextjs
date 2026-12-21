@@ -1,0 +1,224 @@
+{
+  "certificates": [
+    {
+      "src": "/images/certificates/Certificate-20-07-26.png",
+      "alt": "Certificate 1"
+    },
+    {
+      "src": "/images/certificates/Certificate-12-10-26.webp",
+      "alt": "Certificate 2"
+    },
+    {
+      "src": "/images/certificates/placeholder-certificate.svg",
+      "alt": "Certificate 3"
+    }
+  ],
+  "topRatedProjects": [
+    {
+      "title": "Hisaab",
+      "url": "https://hisaab-nu-three.vercel.app/"
+    }
+  ],
+  "passionProjects": [
+    {
+      "title": "Hisaab",
+      "url": "https://hisaab-nu-three.vercel.app/"
+    }
+  ],
+  "wordpressPlugins": [
+    {
+      "title": "Custom Contact Form",
+      "url": "https://github.com/ashishya-barik/WordPress-Plugins/tree/main/custom-contact-form",
+      "logo": "/images/logos/custom-contact-form.png"
+    }
+  ],
+  "expertiseFeatured": {
+    "icon": "fal fa-code",
+    "title": "Web Development",
+    "text": "Fast, scalable, user-friendly websites tailored to your business goals.",
+    "tags": [
+      "Next.js",
+      "Laravel",
+      "Tailwind",
+      "JavaScript"
+    ]
+  },
+  "expertise": [
+    {
+      "icon": "fal fa-plug",
+      "title": "Plugin & Extension Development",
+      "text": "Custom plugins & add-ons"
+    },
+    {
+      "icon": "fal fa-shopping-cart",
+      "title": "E-Commerce",
+      "text": "Shopify & custom stores"
+    },
+    {
+      "icon": "fal fa-project-diagram",
+      "title": "API Development",
+      "text": "REST & GraphQL"
+    },
+    {
+      "icon": "fal fa-database",
+      "title": "Database Management",
+      "text": "MySQL, Postgres, Mongo"
+    },
+    {
+      "icon": "fal fa-layer-group",
+      "title": "Headless CMS",
+      "text": "PayloadCMS + Next.js"
+    },
+    {
+      "icon": "fal fa-laptop-code",
+      "title": "Software Development",
+      "text": "Custom-built software"
+    },
+    {
+      "icon": "fal fa-mobile-alt",
+      "title": "Mobile App Development",
+      "text": "Android & iOS apps"
+    },
+    {
+      "icon": "fal fa-cloud",
+      "title": "Cloud & Deployment",
+      "text": "Hosting on AWS"
+    },
+    {
+      "icon": "fal fa-server",
+      "title": "Server Transfer",
+      "text": "Safe server migration"
+    },
+    {
+      "icon": "fal fa-globe",
+      "title": "Domain Renew & Change",
+      "text": "Renewals & DNS setup"
+    },
+    {
+      "icon": "fal fa-palette",
+      "title": "UI/UX Design",
+      "text": "Intuitive, responsive and engaging interfaces"
+    }
+  ],
+  "techStack": [
+    {
+      "icon": "fal fa-browser",
+      "title": "Frontend",
+      "skills": [
+        "Next.js",
+        "JavaScript",
+        "jQuery",
+        "Tailwind UI & CSS",
+        "Bootstrap"
+      ]
+    },
+    {
+      "icon": "fal fa-server",
+      "title": "Backend & APIs",
+      "skills": [
+        "Laravel",
+        "REST APIs",
+        "GraphQL",
+        "Postman",
+        "AWS"
+      ]
+    },
+    {
+      "icon": "fal fa-th-large",
+      "title": "CMS",
+      "skills": [
+        "WordPress",
+        "PayloadCMS",
+        "Shopify"
+      ]
+    },
+    {
+      "icon": "fal fa-database",
+      "title": "Database",
+      "skills": [
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB"
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "value": 6.2,
+      "decimals": 1,
+      "suffix": "+",
+      "label": "Years Of Experience"
+    },
+    {
+      "value": 250,
+      "decimals": 0,
+      "suffix": "+",
+      "label": "Projects delivered"
+    },
+    {
+      "value": 9,
+      "decimals": 0,
+      "suffix": "+",
+      "label": "plugins built"
+    },
+    {
+      "value": 3,
+      "decimals": 0,
+      "suffix": "",
+      "label": "Certifications earned"
+    }
+  ],
+  "jobs": [
+    {
+      "company": "Qtonix Software Pvt. Ltd.",
+      "period": "September, 2025 - Current",
+      "role": "Software Engineer - Team Lead",
+      "points": [
+        "Designed and developed custom web solutions, ensuring clean, scalable, and maintainable code.",
+        "Built and optimized dynamic websites, applications, and APIs for high performance.",
+        "Implemented responsive UI/UX designs, enhancing accessibility and user engagement.",
+        "Integrated third-party APIs and services to extend application functionality.",
+        "Conducted debugging, testing, and deployment to ensure smooth project delivery.",
+        "Leading the development team, assigning tasks, and ensuring timely project delivery.",
+        "Collaborating with cross-functional teams to align technical solutions with business goals.",
+        "Overseeing project planning, code reviews, and providing technical guidance to team members."
+      ]
+    },
+    {
+      "company": "Andolasoft Inc.",
+      "period": "February, 2023 - August, 2025",
+      "role": "Software Engineer",
+      "points": [
+        "Implemented a headless project using Next.js, WordPress, and GraphQL for scalable content delivery.",
+        "Built dynamic, scalable front-end interfaces using Next.js, Tailwind CSS, HTML5, and JavaScript, translating design assets into reusable, component-based code.",
+        "Developed dynamic websites and eCommerce platforms with custom themes, plugins, and page builders.",
+        "Implemented backend logic, APIs, and database management using Laravel.",
+        "Integrated RESTful APIs and GraphQL for interactive data flow.",
+        "Applied component-based architecture for consistency and maintainability."
+      ]
+    },
+    {
+      "company": "Ajatus Software Pvt. Ltd",
+      "period": "December, 2020 - February, 2023",
+      "role": "Software Developer",
+      "points": [
+        "Created interactive design prototypes with Figma to enhance UX.",
+        "Collaborated with designers and stakeholders to refine UI/UX.",
+        "Integrated CMS solutions with Next.js and WordPress for easy content management.",
+        "Developed responsive, cross-browser compatible interfaces for consistent performance."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "DDCE (Utkal University)",
+      "period": "2022-2024",
+      "degree": "Master of Computer Applications (MCA)"
+    },
+    {
+      "school": "Motto +3 Degree College",
+      "period": "2014 - 2017",
+      "degree": "B.com"
+    }
+  ]
+}

@@ -1,6 +1,23 @@
+import { getContent } from "@/lib/content";
 import CountUp from "../CountUp";
+import { displayUrl, profileLinks } from "@/lib/profile";
 
-export default function About() {
+// Shows the paragraph, with your name picked out in white (like before).
+function Highlight({ text, name }: { text: string; name: string }) {
+  const i = name ? text.indexOf(name) : -1;
+  if (i < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i)}
+      <span className="text-black dark:text-white">{name}</span>
+      {text.slice(i + name.length)}
+    </>
+  );
+}
+
+export default async function About() {
+  const { stats, profile, about } = await getContent();
+  const links = profileLinks(profile);
   return (
     <>
       <div data-scroll-index="1" id="about">
@@ -19,9 +36,7 @@ export default function About() {
               About <span className="font-semibold text-theme">Me</span>
             </h2>
             <p className="max-w-2xl mt-4 md:mt-6 subtitle">
-              Hi, my name is <span className="text-black dark:text-white">Ashishya Barik</span> For the past 5 years,
-              I’ve spent most of my time designing, developing, and managing websites, constantly pushing boundaries to
-              deliver creative and exclusive digital experiences.
+              <Highlight text={about.paragraph} name={profile.name} />
             </p>
           </div>
           <div className="relative z-10 mt-6 section-content">
@@ -29,63 +44,48 @@ export default function About() {
               <li>
                 <span className="flex-[0_0_6rem]">Phone</span> <span className="flex-[0_0_2rem]">:</span>{" "}
                 <span className="text-black dark:text-white">
-                  <a href="tel:+91 7377266338">+91 7377266338</a>{" "}
+                  <a href={links.telHref}>{profile.phone}</a>
                 </span>
               </li>
               <li>
                 <span className="flex-[0_0_6rem]">Email</span> <span className="flex-[0_0_2rem]">:</span>{" "}
                 <span className="text-black dark:text-white">
-                  <a href="mailto:aashishya.barik@gmail.com" target="_blank" rel="noopener noreferrer">
-                    aashishya.barik@gmail.com
+                  <a href={links.mailHref} target="_blank" rel="noopener noreferrer">
+                    {profile.email}
                   </a>
                 </span>
               </li>
               <li>
                 <span className="flex-[0_0_6rem]">Linkedin</span> <span className="flex-[0_0_2rem]">:</span>{" "}
                 <span className="text-black dark:text-white">
-                  <a href="https://www.linkedin.com/in/ashishyabarik/" target="_blank" rel="noopener noreferrer">
-                    linkedin.com/in/ashishyabarik/
+                  <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                    {displayUrl(profile.linkedin)}
                   </a>
                 </span>
               </li>
               <li>
                 <span className="flex-[0_0_6rem]">Github</span> <span className="flex-[0_0_2rem]">:</span>{" "}
                 <span className="text-black dark:text-white">
-                  <a href="https://github.com/ashishya-barik" target="_blank" rel="noopener noreferrer">
-                    github.com/ashishya-barik
+                  <a href={links.githubUrl} target="_blank" rel="noopener noreferrer">
+                    {links.githubLabel}
                   </a>
                 </span>
               </li>
               <li>
                 <span className="flex-[0_0_6rem]">Language</span> <span className="flex-[0_0_2rem]">:</span>{" "}
-                <span className="text-black dark:text-white">English, Hindi, & Odia</span>
+                <span className="text-black dark:text-white">{about.languages}</span>
               </li>
             </ul>
             <ul className="grid grid-cols-2 gap-6 counters md:grid-cols-4 xl:gap-8">
-              <li>
-                <div className="mb-1 text-2xl font-semibold md:text-3xl number text-theme 2xl:text-4xl">
-                  <CountUp value={6.1} decimals={1} />+
-                </div>
-                <div className="text-sm">Years Of Experience</div>
-              </li>
-              <li>
-                <div className="mb-1 text-2xl font-semibold md:text-3xl number text-theme 2xl:text-4xl">
-                  <CountUp value={250} />+
-                </div>
-                <div className="text-sm">Projects delivered</div>
-              </li>
-              <li>
-                <div className="mb-1 text-2xl font-semibold md:text-3xl number text-theme 2xl:text-4xl">
-                  <CountUp value={9} />+
-                </div>
-                <div className="text-sm">plugins built</div>
-              </li>
-              <li>
-                <div className="mb-1 text-2xl font-semibold md:text-3xl number text-theme 2xl:text-4xl">
-                  <CountUp value={3} />
-                </div>
-                <div className="text-sm">Certifications earned</div>
-              </li>
+              {stats.map((stat, i) => (
+                <li key={i}>
+                  <div className="mb-1 text-2xl font-semibold md:text-3xl number text-theme 2xl:text-4xl">
+                    <CountUp value={stat.value} decimals={stat.decimals} />
+                    {stat.suffix}
+                  </div>
+                  <div className="text-sm">{stat.label}</div>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
