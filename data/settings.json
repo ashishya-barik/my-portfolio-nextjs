@@ -1,0 +1,10 @@
+{
+  "smtp": {
+    "host": "smtp.gmail.com",
+    "port": 465,
+    "user": "aashishya.barik@gmail.com",
+    "pass": "yppvhqysdjfpywwy",
+    "to": "aashishya.barik@gmail.com",
+    "fromName": "Portfolio contact form"
+  }
+}

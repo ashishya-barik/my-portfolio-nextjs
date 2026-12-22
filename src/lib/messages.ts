@@ -57,7 +57,7 @@ export const addMessage = (input: { name: string; email: string; message: string
 /** Change some messages. `ids: "all"` + `only` changes every message that currently has that status. */
 export const updateMessages = (
   ids: string[] | "all",
-  patch: { status?: MessageStatus; emailSent?: boolean },
+  patch: { status?: MessageStatus; emailSent?: boolean; emailError?: string },
   only?: MessageStatus,
 ) =>
   locked(async () => {
@@ -68,6 +68,7 @@ export const updateMessages = (
       if (only && m.status !== only) continue;
       if (patch.status) m.status = patch.status;
       if (typeof patch.emailSent === "boolean") m.emailSent = patch.emailSent;
+      if (patch.emailError !== undefined) m.emailError = patch.emailError || undefined;
       changed += 1;
     }
     if (changed) await write(list);

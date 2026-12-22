@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { CLIENT_IDLE_MINUTES, CLIENT_WARNING_SECONDS } from "@/lib/sessionConfig";
 import type { Content, LinkItem, Message } from "@/lib/types";
 import MessagesPanel from "./MessagesPanel";
+import SmtpPanel from "./SmtpPanel";
 import "./editor.css";
 
 // ---------------------------------------------------------------------------
@@ -22,7 +23,8 @@ type TabKey =
   | "passionProjects"
   | "wordpressPlugins"
   | "contact"
-  | "messages";
+  | "messages"
+  | "smtp";
 
 const TABS: { key: TabKey; label: string; icon: string; pill: string; lead: string; accent: string; help: string }[] = [
   {
@@ -133,6 +135,15 @@ const TABS: { key: TabKey; label: string; icon: string; pill: string; lead: stri
     accent: "Messages",
     help: "Messages sent through the contact form on your website. They are saved here even if the email notification fails.",
   },
+  {
+    key: "smtp",
+    label: "Email Settings",
+    icon: "fal fa-cog",
+    pill: "EMAIL (SMTP)",
+    lead: "Email",
+    accent: "Settings",
+    help: "The mail account that sends you a notification for every contact-form message. Changes work immediately, no restart needed.",
+  },
 ];
 
 // which parts of the saved data belong to which section (used for the "unsaved" dots)
@@ -149,6 +160,7 @@ const TAB_KEYS: Record<TabKey, (keyof Content)[]> = {
   wordpressPlugins: ["wordpressPlugins"],
   contact: ["contact"],
   messages: [],
+  smtp: [],
 };
 
 const ICONS: [string, string][] = [
@@ -1304,6 +1316,9 @@ export default function EditorApp({ initial }: { initial: Content }) {
 
             {/* ===================== 12. MESSAGES (contact form) ===================== */}
             {tab === "messages" && <MessagesPanel messages={messages} reload={loadMessages} onError={fail} />}
+
+            {/* ===================== 13. EMAIL SETTINGS (SMTP) ===================== */}
+            {tab === "smtp" && <SmtpPanel />}
 
             {/* ===================== 11. CONTACT ===================== */}
             {tab === "contact" && (

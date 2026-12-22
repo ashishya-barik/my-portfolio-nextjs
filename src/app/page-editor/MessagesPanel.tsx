@@ -167,7 +167,8 @@ export default function MessagesPanel({
                     <span>Received {fullDate(m.createdAt)}</span>
                     <span>
                       {m.emailSent === true && "Email notification: sent"}
-                      {m.emailSent === false && "Email notification: not sent (check your SMTP settings)"}
+                      {m.emailSent === false &&
+                        `Email notification: not sent - ${m.emailError || "check your Email Settings"}`}
                       {m.emailSent === null && "Email notification: unknown"}
                     </span>
                   </div>

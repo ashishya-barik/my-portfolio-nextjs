@@ -67,4 +67,16 @@ export type Message = {
   createdAt: string; // ISO date
   status: MessageStatus;
   emailSent: boolean | null; // did the e-mail notification go out? (null = not tried yet)
+  emailError?: string; // why it did not go out (shown only in the editor)
+};
+
+// ---- e-mail (SMTP) settings as the editor sees them. The password is never sent to the browser. ----
+export type SmtpPublic = {
+  host: string;
+  port: number;
+  user: string;
+  to: string;
+  fromName: string;
+  hasPassword: boolean;
+  source: "editor" | "env" | "none"; // where the settings in use come from
 };

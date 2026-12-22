@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { friendlyMailError, sendMail } from "@/lib/mailer";
 import { addMessage, updateMessages } from "@/lib/messages";
+import { getSmtpSettings } from "@/lib/settings";
 
 export const runtime = "nodejs";
 
@@ -52,33 +53,26 @@ export async function POST(req: Request) {
     return null;
   });
 
-  // 2) Then send the e-mail notification.
+  // 2) Then send the e-mail notification, using the settings from the page editor (or .env.local).
   let emailSent = false;
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_TO } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !CONTACT_TO) {
-    console.error("Contact form: SMTP_* / CONTACT_TO environment variables are not set (no e-mail was sent).");
+  let emailError = "";
+  const smtp = await getSmtpSettings();
+  if (!smtp) {
+    emailError = "Email settings are not set up yet (open Email Settings in the page editor).";
   } else {
     try {
-      const port = Number(SMTP_PORT || 465);
-      const transporter = nodemailer.createTransport({
-        host: SMTP_HOST,
-        port,
-        secure: port === 465,
-        auth: { user: SMTP_USER, pass: SMTP_PASS },
-      });
-      await transporter.sendMail({
-        from: `"Portfolio contact form" <${SMTP_USER}>`,
-        to: CONTACT_TO,
-        replyTo: `"${name.replace(/["\r\n]/g, "")}" <${email}>`,
+      await sendMail(smtp.settings, {
         subject: `New message from ${name.replace(/[\r\n]/g, " ")}`,
         text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+        replyTo: `"${name.replace(/["\r\n]/g, "")}" <${email}>`,
       });
       emailSent = true;
     } catch (err) {
       console.error("Contact form send failed:", err);
+      emailError = friendlyMailError(err);
     }
   }
-  if (saved) await updateMessages([saved.id], { emailSent }).catch(() => undefined);
+  if (saved) await updateMessages([saved.id], { emailSent, emailError }).catch(() => undefined);
 
   // The visitor only sees an error if the message could not be stored AND could not be e-mailed.
   if (!saved && !emailSent) {
