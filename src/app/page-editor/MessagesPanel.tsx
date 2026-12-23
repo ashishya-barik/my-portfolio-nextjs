@@ -161,9 +161,10 @@ export default function MessagesPanel({
 
       {shown.length > 0 && (
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, marginBottom: 12 }}>
-          <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
+          <label className="pe-select-all">
             <input
               type="checkbox"
+              className="pe-check"
               checked={allPicked}
               onChange={() => setSelected(allPicked ? [] : shown.map((m) => m.id))}
             />
@@ -187,9 +188,9 @@ export default function MessagesPanel({
                 checked={selected.includes(m.id)}
                 onChange={() => togglePick(m.id)}
                 aria-label={`Select message from ${m.name}`}
-                style={{ marginTop: 20, flexShrink: 0 }}
+                className="pe-check pe-check-row"
               />
-              <article style={{ flex: 1, minWidth: 0 }} className={`pe-msg pe-msg-${m.status}${isOpen ? " pe-msg-open" : ""}`}>
+              <article style={{ flex: 1, minWidth: 0, ...(selected.includes(m.id) && { borderColor: "#0694a2" }) }} className={`pe-msg pe-msg-${m.status}${isOpen ? " pe-msg-open" : ""}`}>
                 <button type="button" className="pe-msg-head" onClick={() => toggle(m)} aria-expanded={isOpen}>
                   <span className={`pe-status pe-status-${m.status}`}>{STATUS_LABEL[m.status]}</span>
                   <span className="pe-msg-who">

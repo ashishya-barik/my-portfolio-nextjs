@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "d297e2d56cace5b0",
+    "name": "Mark",
+    "email": "ashishyaabarik@gmail.com",
+    "phone": "73772 66338",
+    "message": "Mark wala test",
+    "createdAt": "2026-12-23T11:38:36.664Z",
+    "status": "read",
+    "emailSent": true
+  }
+]
