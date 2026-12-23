@@ -40,6 +40,7 @@ export default function MessagesPanel({
   const [open, setOpen] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState("");
+  const [selected, setSelected] = useState<string[]>([]);
 
   if (messages === null) return <p className="pe-empty">Loading messages...</p>;
 
@@ -48,6 +49,20 @@ export default function MessagesPanel({
   const shown = messages
     .filter((m) => filter === "all" || m.status === filter)
     .filter((m) => !q || `${m.name} ${m.email} ${m.phone ?? ""} ${m.message}`.toLowerCase().includes(q));
+
+  // only messages that are visible right now can be bulk deleted
+  const picked = shown.filter((m) => selected.includes(m.id)).map((m) => m.id);
+  const allPicked = shown.length > 0 && picked.length === shown.length;
+  const togglePick = (id: string) =>
+    setSelected((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
+
+  async function removeSelected() {
+    const n = picked.length;
+    if (!window.confirm(`Delete ${n} selected message${n === 1 ? "" : "s"}? This cannot be undone.`)) return;
+    if (open && picked.includes(open)) setOpen(null);
+    await call("DELETE", { ids: picked });
+    setSelected([]);
+  }
 
   async function call(method: "PATCH" | "DELETE", body: object) {
     setBusy(true);
@@ -144,72 +159,99 @@ export default function MessagesPanel({
       )}
       {messages.length > 0 && shown.length === 0 && <p className="pe-empty">No messages match this filter.</p>}
 
+      {shown.length > 0 && (
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, marginBottom: 12 }}>
+          <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
+            <input
+              type="checkbox"
+              checked={allPicked}
+              onChange={() => setSelected(allPicked ? [] : shown.map((m) => m.id))}
+            />
+            Select all ({shown.length})
+          </label>
+          {picked.length > 0 && (
+            <button type="button" className="pe-btn pe-small pe-danger" disabled={busy} onClick={removeSelected}>
+              Delete selected ({picked.length})
+            </button>
+          )}
+        </div>
+      )}
+
       <div className="pe-list">
         {shown.map((m) => {
           const isOpen = open === m.id;
           return (
-            <article className={`pe-msg pe-msg-${m.status}${isOpen ? " pe-msg-open" : ""}`} key={m.id}>
-              <button type="button" className="pe-msg-head" onClick={() => toggle(m)} aria-expanded={isOpen}>
-                <span className={`pe-status pe-status-${m.status}`}>{STATUS_LABEL[m.status]}</span>
-                <span className="pe-msg-who">
-                  <strong>{m.name}</strong>
-                  <small>{m.email}</small>
-                  {m.phone && <small>{m.phone}</small>}
-                </span>
-                <span className="pe-msg-preview">{m.message}</span>
-                <span className="pe-msg-time" title={fullDate(m.createdAt)}>
-                  {timeAgo(m.createdAt)}
-                </span>
-              </button>
-              {isOpen && (
-                <div className="pe-msg-body">
-                  <p className="pe-msg-text">{m.message || "(no message)"}</p>
-                  <div className="pe-msg-meta">
-                    <span>Received {fullDate(m.createdAt)}</span>
-                    <span>Phone: {m.phone ? <a href={`tel:${m.phone.replace(/[^0-9+]/g, "")}`}>{m.phone}</a> : "not given"}</span>
-                    <span>
-                      {m.emailSent === true && "Email notification: sent"}
-                      {m.emailSent === false &&
-                        `Email notification: not sent - ${m.emailError || "check your Email Settings"}`}
-                      {m.emailSent === null && "Email notification: unknown"}
-                    </span>
-                  </div>
-                  <div className="pe-msg-actions">
-                    <a
-                      className="pe-btn pe-primary pe-small"
-                      href={`mailto:${m.email}?subject=${encodeURIComponent("Re: your message")}&body=${encodeURIComponent(`Hi ${m.name},\n\n`)}`}
-                      onClick={() => m.status !== "replied" && setStatus([m.id], "replied")}
-                    >
-                      Reply by email
-                    </a>
-                    <button type="button" className="pe-btn pe-small" onClick={() => copyEmail(m.email)}>
-                      {copied === m.email ? "Copied!" : "Copy email"}
-                    </button>
-                    <label className="pe-msg-status">
-                      <span>Status</span>
-                      <select
-                        className="pe-input"
-                        value={m.status}
-                        disabled={busy}
-                        onChange={(e) => setStatus([m.id], e.target.value as MessageStatus)}
+            <div key={m.id} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+              <input
+                type="checkbox"
+                checked={selected.includes(m.id)}
+                onChange={() => togglePick(m.id)}
+                aria-label={`Select message from ${m.name}`}
+                style={{ marginTop: 20, flexShrink: 0 }}
+              />
+              <article style={{ flex: 1, minWidth: 0 }} className={`pe-msg pe-msg-${m.status}${isOpen ? " pe-msg-open" : ""}`}>
+                <button type="button" className="pe-msg-head" onClick={() => toggle(m)} aria-expanded={isOpen}>
+                  <span className={`pe-status pe-status-${m.status}`}>{STATUS_LABEL[m.status]}</span>
+                  <span className="pe-msg-who">
+                    <strong>{m.name}</strong>
+                    <small>{m.email}</small>
+                    {m.phone && <small>{m.phone}</small>}
+                  </span>
+                  <span className="pe-msg-preview">{m.message}</span>
+                  <span className="pe-msg-time" title={fullDate(m.createdAt)}>
+                    {timeAgo(m.createdAt)}
+                  </span>
+                </button>
+                {isOpen && (
+                  <div className="pe-msg-body">
+                    <p className="pe-msg-text">{m.message || "(no message)"}</p>
+                    <div className="pe-msg-meta">
+                      <span>Received {fullDate(m.createdAt)}</span>
+                      <span>Phone: {m.phone ? <a href={`tel:${m.phone.replace(/[^0-9+]/g, "")}`}>{m.phone}</a> : "not given"}</span>
+                      <span>
+                        {m.emailSent === true && "Email notification: sent"}
+                        {m.emailSent === false &&
+                          `Email notification: not sent - ${m.emailError || "check your Email Settings"}`}
+                        {m.emailSent === null && "Email notification: unknown"}
+                      </span>
+                    </div>
+                    <div className="pe-msg-actions">
+                      <a
+                        className="pe-btn pe-primary pe-small"
+                        href={`mailto:${m.email}?subject=${encodeURIComponent("Re: your message")}&body=${encodeURIComponent(`Hi ${m.name},\n\n`)}`}
+                        onClick={() => m.status !== "replied" && setStatus([m.id], "replied")}
                       >
-                        <option value="new">New</option>
-                        <option value="read">Read</option>
-                        <option value="replied">Replied</option>
-                      </select>
-                    </label>
-                    <button
-                      type="button"
-                      className="pe-btn pe-small pe-danger pe-msg-delete"
-                      disabled={busy}
-                      onClick={() => remove(m)}
-                    >
-                      Delete
-                    </button>
+                        Reply by email
+                      </a>
+                      <button type="button" className="pe-btn pe-small" onClick={() => copyEmail(m.email)}>
+                        {copied === m.email ? "Copied!" : "Copy email"}
+                      </button>
+                      <label className="pe-msg-status">
+                        <span>Status</span>
+                        <select
+                          className="pe-input"
+                          value={m.status}
+                          disabled={busy}
+                          onChange={(e) => setStatus([m.id], e.target.value as MessageStatus)}
+                        >
+                          <option value="new">New</option>
+                          <option value="read">Read</option>
+                          <option value="replied">Replied</option>
+                        </select>
+                      </label>
+                      <button
+                        type="button"
+                        className="pe-btn pe-small pe-danger pe-msg-delete"
+                        disabled={busy}
+                        onClick={() => remove(m)}
+                      >
+                        Delete
+                      </button>
+                    </div>
                   </div>
-                </div>
-              )}
-            </article>
+                )}
+              </article>
+            </div>
           );
         })}
       </div>
