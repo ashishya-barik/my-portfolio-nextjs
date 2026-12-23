@@ -37,13 +37,14 @@ export const isMessageId = (v: unknown): v is string => typeof v === "string" &&
 export const listMessages = () =>
   locked(async () => (await read()).sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
 
-export const addMessage = (input: { name: string; email: string; message: string }) =>
+export const addMessage = (input: { name: string; email: string; phone?: string; message: string }) =>
   locked(async () => {
     const list = await read();
     const entry: Message = {
       id: crypto.randomBytes(8).toString("hex"),
       name: input.name,
       email: input.email,
+      phone: input.phone || undefined,
       message: input.message,
       createdAt: new Date().toISOString(),
       status: "new",

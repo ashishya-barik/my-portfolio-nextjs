@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { getContent } from "@/lib/content";
+import { adminEmail, autoReplyEmail, logoAttachment } from "@/lib/emailTemplates";
 import { friendlyMailError, sendMail } from "@/lib/mailer";
 import { addMessage, updateMessages } from "@/lib/messages";
 import { getSmtpSettings } from "@/lib/settings";
@@ -34,9 +36,14 @@ export async function POST(req: Request) {
 
   const name = clean(body.name, 100);
   const email = clean(body.email, 200);
+  const phone = clean(body.phone, 20);
   const message = clean(body.message, 5000);
-  if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return NextResponse.json({ error: "Please fill in your name, a valid e-mail and a message." }, { status: 400 });
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ error: "Please fill in your full name and a valid e-mail." }, { status: 400 });
+  }
+
+  if (phone && !/^[0-9+()\-\s]{7,20}$/.test(phone)) {
+    return NextResponse.json({ error: "Please enter a valid phone number, or leave it empty." }, { status: 400 });
   }
 
   const ip = (req.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
@@ -48,7 +55,7 @@ export async function POST(req: Request) {
   }
 
   // 1) Save it first, so the message is never lost, even if the e-mail below fails.
-  const saved = await addMessage({ name, email, message }).catch((err) => {
+  const saved = await addMessage({ name, email, phone, message }).catch((err) => {
     console.error("Contact form: could not save the message to data/messages.json", err);
     return null;
   });
@@ -60,16 +67,37 @@ export async function POST(req: Request) {
   if (!smtp) {
     emailError = "Email settings are not set up yet (open Email Settings in the page editor).";
   } else {
+    const logo = await logoAttachment();
+    const siteName = await getContent()
+      .then((c) => c.profile.name)
+      .catch(() => "Portfolio");
+    const details = { name, email, phone, message };
     try {
       await sendMail(smtp.settings, {
         subject: `New message from ${name.replace(/[\r\n]/g, " ")}`,
-        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+        ...adminEmail(details, siteName, Boolean(logo)),
+        attachments: logo ? [logo] : [],
         replyTo: `"${name.replace(/["\r\n]/g, "")}" <${email}>`,
       });
       emailSent = true;
     } catch (err) {
       console.error("Contact form send failed:", err);
       emailError = friendlyMailError(err);
+    }
+
+    // 3) Confirmation to the visitor. A failure here never affects the form result.
+    if (saved || emailSent) {
+      try {
+        await sendMail(smtp.settings, {
+          to: email,
+          replyTo: smtp.settings.to,
+          subject: "Thanks for contacting me",
+          ...autoReplyEmail(details, siteName, Boolean(logo)),
+          attachments: logo ? [logo] : [],
+        });
+      } catch (err) {
+        console.error("Contact form auto-reply failed:", err);
+      }
     }
   }
   if (saved) await updateMessages([saved.id], { emailSent, emailError }).catch(() => undefined);

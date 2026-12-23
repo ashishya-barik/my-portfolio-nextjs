@@ -63,6 +63,7 @@ export type Message = {
   id: string;
   name: string;
   email: string;
+  phone?: string; // optional; older messages don't have it
   message: string;
   createdAt: string; // ISO date
   status: MessageStatus;

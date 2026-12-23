@@ -23,7 +23,17 @@ export function friendlyMailError(err: unknown): string {
   return msg.replace(/[\r\n]+/g, " ").slice(0, 220) || "Unknown error";
 }
 
-export async function sendMail(s: SmtpSettings, mail: { subject: string; text: string; replyTo?: string }) {
+export async function sendMail(
+  s: SmtpSettings,
+  mail: {
+    subject: string;
+    text: string;
+    html?: string;
+    to?: string; // defaults to your own address from Email Settings
+    replyTo?: string;
+    attachments?: { filename: string; path: string; cid: string }[];
+  },
+) {
   const transporter = nodemailer.createTransport({
     host: s.host,
     port: s.port,
@@ -35,9 +45,11 @@ export async function sendMail(s: SmtpSettings, mail: { subject: string; text: s
   });
   await transporter.sendMail({
     from: `"${s.fromName}" <${s.user}>`,
-    to: s.to,
+    to: mail.to ?? s.to,
     replyTo: mail.replyTo,
     subject: mail.subject,
     text: mail.text,
+    html: mail.html,
+    attachments: mail.attachments,
   });
 }

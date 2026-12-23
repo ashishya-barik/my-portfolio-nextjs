@@ -47,7 +47,7 @@ export default function MessagesPanel({
   const q = query.trim().toLowerCase();
   const shown = messages
     .filter((m) => filter === "all" || m.status === filter)
-    .filter((m) => !q || `${m.name} ${m.email} ${m.message}`.toLowerCase().includes(q));
+    .filter((m) => !q || `${m.name} ${m.email} ${m.phone ?? ""} ${m.message}`.toLowerCase().includes(q));
 
   async function call(method: "PATCH" | "DELETE", body: object) {
     setBusy(true);
@@ -116,7 +116,7 @@ export default function MessagesPanel({
         </div>
         <input
           className="pe-input pe-search"
-          placeholder="Search name, email or message..."
+          placeholder="Search name, email, phone or message..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -154,6 +154,7 @@ export default function MessagesPanel({
                 <span className="pe-msg-who">
                   <strong>{m.name}</strong>
                   <small>{m.email}</small>
+                  {m.phone && <small>{m.phone}</small>}
                 </span>
                 <span className="pe-msg-preview">{m.message}</span>
                 <span className="pe-msg-time" title={fullDate(m.createdAt)}>
@@ -162,9 +163,10 @@ export default function MessagesPanel({
               </button>
               {isOpen && (
                 <div className="pe-msg-body">
-                  <p className="pe-msg-text">{m.message}</p>
+                  <p className="pe-msg-text">{m.message || "(no message)"}</p>
                   <div className="pe-msg-meta">
                     <span>Received {fullDate(m.createdAt)}</span>
+                    <span>Phone: {m.phone ? <a href={`tel:${m.phone.replace(/[^0-9+]/g, "")}`}>{m.phone}</a> : "not given"}</span>
                     <span>
                       {m.emailSent === true && "Email notification: sent"}
                       {m.emailSent === false &&
