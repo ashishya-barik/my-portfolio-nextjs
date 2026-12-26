@@ -84,10 +84,6 @@ export const defaultContent: Content = {
       src: "/images/certificates/Certificate-12-10-26.webp",
       alt: "Certificate 2",
     },
-    {
-      src: "/images/certificates/placeholder-certificate.svg",
-      alt: "Certificate 3",
-    },
   ],
   topRatedProjects: [
     {

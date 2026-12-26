@@ -30,7 +30,9 @@ const IMAGE: CSSProperties = {
 };
 
 // Image-only grid. Click an image to view it large; Esc / click outside to close, arrow keys to browse.
-export default function CertificateGallery({ items }: { items: Certificate[] }) {
+export default function CertificateGallery({ items: allItems }: { items: Certificate[] }) {
+  // hide empty entries and the blank placeholder image
+  const items = allItems.filter((c) => c.src && !c.src.includes("placeholder"));
   const [active, setActive] = useState<number | null>(null);
 
   useEffect(() => {
