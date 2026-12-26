@@ -17,7 +17,19 @@ const css = `
 .ab-ico--phone { color: #3b82f6; }
 .ab-ico--mail { color: #ea4335; }
 .ab-contact a:hover .ab-ico { color: #fff; }
-@media (prefers-reduced-motion: reduce) { .ab-live__core, .ab-live__ring { animation: none; } }
+/* same "Deep ocean" hover gradient as the Download CV button */
+.ab-avail .ab-contact a:hover, .ab-avail .ab-contact a:focus-visible {
+  background-image: linear-gradient(110deg, #0b1115 0%, #164e63 25%, #0e7490 50%, #164e63 75%, #0b1115 100%) !important;
+  background-size: 250% 100% !important;
+  background-position: 50% 0;
+  border-color: #22d3ee !important;
+  box-shadow: 0 8px 24px rgba(6, 148, 162, 0.45);
+  color: #fff !important;
+  animation: ab-flow 2.4s linear infinite;
+}
+.ab-avail .ab-contact a:focus-visible .ab-ico { color: #fff; }
+@keyframes ab-flow { from { background-position: 50% 0; } to { background-position: -116.667% 0; } }
+@media (prefers-reduced-motion: reduce) { .ab-live__core, .ab-live__ring, .ab-avail .ab-contact a:hover, .ab-avail .ab-contact a:focus-visible { animation: none; } }
 `;
 
 type Props = { phone: string; email: string; whatsapp: string; text: string };

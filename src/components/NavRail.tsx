@@ -8,13 +8,18 @@ const css = `
 }
 `;
 
+const NAV_GRADIENT: React.CSSProperties = {
+  backgroundImage:
+    "radial-gradient(ellipse 65% 55% at 50% 0%, rgba(6, 148, 162, 0.14) 0%, rgba(11, 79, 92, 0.06) 45%, rgba(10, 14, 18, 0) 75%), linear-gradient(to bottom, #09171c 0%, #0b1115 55%, #0d1115 100%)",
+};
+
 export default async function NavRail() {
   const { profile } = await getContent();
   const links = profileLinks(profile);
   return (
     <>
       <style>{css}</style>
-      <div className="minfo__nav__wrapper bg-snowWhite dark:bg-power__black max-xl:hidden fixed top-1/2 -translate-y-1/2 right-4 2xl:right-14 z-999 flex items-center flex-col gap-4 border border-platinum dark:border-metalBlack rounded-4xl px-2.5 py-4">
+      <div className="minfo__nav__wrapper bg-snowWhite dark:bg-power__black max-xl:hidden fixed top-1/2 -translate-y-1/2 right-4 2xl:right-14 z-999 flex items-center flex-col gap-4 border border-platinum dark:border-metalBlack rounded-4xl px-2.5 py-4" style={NAV_GRADIENT}>
         <div className="flex border rounded-full logo w-15 h-15 border-platinum dark:border-metalBlack flex-center hover:bg-white dark:hover:bg-metalBlack">
           <a href="/">
             <img src="/images/ab-logo.png" className="cstm-logo" alt="Ashishya Barik" />

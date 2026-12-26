@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { SmtpPublic } from "@/lib/types";
+import { askConfirm, showError, showSuccess } from "./swal";
 
 const PRESETS = [
   { name: "Gmail", host: "smtp.gmail.com", port: 465 },
@@ -12,14 +13,12 @@ const PRESETS = [
 ];
 
 type Form = { host: string; port: string; user: string; pass: string; to: string; fromName: string };
-type Result = { type: "ok" | "error"; text: string } | null;
 
 export default function SmtpPanel() {
   const [info, setInfo] = useState<SmtpPublic | null>(null);
   const [form, setForm] = useState<Form>({ host: "", port: "465", user: "", pass: "", to: "", fromName: "" });
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState<"" | "save" | "test" | "remove">("");
-  const [result, setResult] = useState<Result>(null);
 
   const apply = (s: SmtpPublic) => {
     setInfo(s);
@@ -30,20 +29,18 @@ export default function SmtpPanel() {
     fetch("/api/editor/smtp")
       .then((r) => r.json())
       .then(apply)
-      .catch(() => setResult({ type: "error", text: "Could not load the email settings." }));
+      .catch(() => showError("Could not load the email settings."));
   }, []);
 
   if (!info) return <p className="pe-empty">Loading email settings...</p>;
 
   const set = (patch: Partial<Form>) => {
     setForm((f) => ({ ...f, ...patch }));
-    setResult(null);
   };
   const body = () => JSON.stringify({ ...form, port: Number(form.port) });
 
   async function request(kind: "save" | "test" | "remove") {
     setBusy(kind);
-    setResult(null);
     try {
       const res =
         kind === "save"
@@ -62,19 +59,17 @@ export default function SmtpPanel() {
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || "Something went wrong.");
       if (kind === "test") {
-        setResult({ type: "ok", text: `Test email sent to ${json.to}. Check your inbox (and the spam folder).` });
+        showSuccess(`Test email sent to ${json.to}. Check your inbox (and the spam folder).`, "Email sent");
       } else {
         apply(json.settings);
-        setResult({
-          type: "ok",
-          text:
+        showSuccess(
             kind === "save"
               ? "Saved. The contact form uses these settings from now on - no restart needed."
               : "Saved settings removed.",
-        });
+        );
       }
     } catch (err) {
-      setResult({ type: "error", text: err instanceof Error ? err.message : "Something went wrong." });
+      showError(err instanceof Error ? err.message : "Something went wrong.");
     }
     setBusy("");
   }
@@ -227,12 +222,6 @@ export default function SmtpPanel() {
         </div>
       </section>
 
-      {result && (
-        <p className={`pe-notice ${result.type === "ok" ? "pe-ok" : "pe-error"}`} style={{ margin: 0 }}>
-          {result.text}
-        </p>
-      )}
-
       <div className="pe-btn-row">
         <button type="button" className="pe-btn pe-primary" disabled={busy !== ""} onClick={() => request("save")}>
           {busy === "save" ? "Saving..." : "Save settings"}
@@ -245,7 +234,10 @@ export default function SmtpPanel() {
             type="button"
             className="pe-btn pe-danger"
             disabled={busy !== ""}
-            onClick={() => window.confirm("Remove the saved email settings?") && request("remove")}
+            onClick={async () => {
+              if (await askConfirm("Remove the saved email settings?", "This cannot be undone.", "Yes, remove"))
+                request("remove");
+            }}
           >
             Remove saved settings
           </button>

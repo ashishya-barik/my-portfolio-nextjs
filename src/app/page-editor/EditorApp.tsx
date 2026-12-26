@@ -7,6 +7,7 @@ import type { Content, LinkItem, Message } from "@/lib/types";
 import MessagesPanel from "./MessagesPanel";
 import SmtpPanel from "./SmtpPanel";
 import "./editor.css";
+import { askConfirm, showError, showSuccess } from "./swal";
 
 // ---------------------------------------------------------------------------
 // Sections of the editor - in the same order as they appear on the website
@@ -302,7 +303,10 @@ function TagsInput({
             <button
               type="button"
               aria-label={`Remove ${tag}`}
-              onClick={() => onChange(value.filter((_, k) => k !== i))}
+              onClick={async () => {
+                if (await askConfirm("Remove this item?", "Click Save changes afterwards to publish it."))
+                  onChange(value.filter((_, k) => k !== i));
+              }}
             >
               ×
             </button>
@@ -353,7 +357,10 @@ function LinesEditor({
             type="button"
             className="pe-btn pe-icon-btn pe-danger"
             title="Delete this line"
-            onClick={() => onChange(value.filter((_, k) => k !== i))}
+            onClick={async () => {
+                if (await askConfirm("Remove this item?", "Click Save changes afterwards to publish it."))
+                  onChange(value.filter((_, k) => k !== i));
+              }}
           >
             ✕
           </button>
@@ -391,7 +398,11 @@ function ImagePicker({
             {busy ? "Uploading..." : value ? "Replace image" : "Upload image"}
           </button>
           {value && (
-            <button type="button" className="pe-btn pe-small pe-danger" onClick={() => onChange("")}>
+            <button type="button" className="pe-btn pe-small pe-danger"
+              onClick={async () => {
+                if (await askConfirm("Remove this image?", "Click Save changes afterwards to publish it.")) onChange("");
+              }}
+            >
               Remove
             </button>
           )}
@@ -408,6 +419,7 @@ function ImagePicker({
             setBusy(true);
             try {
               onChange(await uploadImage(file));
+              showSuccess("File uploaded. Click Save changes to publish.");
             } catch (err) {
               onError(err instanceof Error ? err.message : "Upload failed.");
             }
@@ -476,8 +488,10 @@ function ListEditor<T>({
                 type="button"
                 className="pe-btn pe-icon-btn pe-danger"
                 title="Delete"
-                onClick={() => {
-                  if (window.confirm("Delete this item?")) onChange(items.filter((_, k) => k !== i));
+                onClick={async () => {
+                  if (!(await askConfirm("Delete this item?", "Click Save changes afterwards to publish it."))) return;
+                  onChange(items.filter((_, k) => k !== i));
+                  showSuccess("Item deleted. Click Save changes to publish.");
                 }}
               >
                 🗑
@@ -566,6 +580,7 @@ function FilePicker({
             setBusy(true);
             try {
               onChange(await uploadImage(file));
+              showSuccess("File uploaded. Click Save changes to publish.");
             } catch (err) {
               onError(err instanceof Error ? err.message : "Upload failed.");
             }
@@ -587,7 +602,6 @@ export default function EditorApp({ initial }: { initial: Content }) {
   const [saved, setSaved] = useState<Content>(initial);
   const [tab, setTab] = useState<TabKey>("profile");
   const [saving, setSaving] = useState(false);
-  const [notice, setNotice] = useState<{ type: "ok" | "error"; text: string } | null>(null);
   const [uploading, setUploading] = useState<"" | "certificates" | "companies">("");
   const [idleLeft, setIdleLeft] = useState<number | null>(null); // seconds until the automatic logout (only near the end)
   const lastActive = useRef(Date.now());
@@ -618,13 +632,12 @@ export default function EditorApp({ initial }: { initial: Content }) {
     TAB_KEYS[key].some((k) => JSON.stringify(content[k]) !== JSON.stringify(saved[k]));
   const set = <K extends keyof Content>(key: K, value: Content[K]) => {
     setContent((c) => ({ ...c, [key]: value }));
-    setNotice(null);
   };
   const patchProfile = (p: Partial<Content["profile"]>) => set("profile", { ...content.profile, ...p });
   const patchIntro = (p: Partial<Content["intro"]>) => set("intro", { ...content.intro, ...p });
   const patchAbout = (p: Partial<Content["about"]>) => set("about", { ...content.about, ...p });
   const patchContact = (p: Partial<Content["contact"]>) => set("contact", { ...content.contact, ...p });
-  const fail = (text: string) => setNotice({ type: "error", text });
+  const fail = (text: string) => void showError(text);
   const current = TABS.find((t) => t.key === tab) ?? TABS[0];
 
   // warn before leaving with unsaved changes
@@ -674,13 +687,11 @@ export default function EditorApp({ initial }: { initial: Content }) {
 
   function openTab(key: TabKey) {
     setTab(key);
-    setNotice(null);
     window.scrollTo({ top: 0 });
   }
 
   async function save() {
     setSaving(true);
-    setNotice(null);
     try {
       const res = await fetch("/api/editor/content", {
         method: "PUT",
@@ -695,7 +706,7 @@ export default function EditorApp({ initial }: { initial: Content }) {
       if (!res.ok) throw new Error(json.error || "Could not save.");
       setContent(json.content);
       setSaved(json.content);
-      setNotice({ type: "ok", text: "Saved. Your website now shows the new content." });
+      showSuccess("Your website now shows the new content.", "Saved");
     } catch (err) {
       fail(err instanceof Error ? err.message : "Could not save.");
     } finally {
@@ -704,7 +715,13 @@ export default function EditorApp({ initial }: { initial: Content }) {
   }
 
   async function logout() {
-    if (dirty && !window.confirm("You have unsaved changes. Log out anyway?")) return;
+    const sure = await askConfirm(
+      "Log out?",
+      dirty ? "You have unsaved changes that will be lost." : "You will need to log in again.",
+      "Log out",
+    );
+    if (!sure) return;
+    skipUnloadWarning.current = true; // already confirmed, so no second browser question
     await fetch("/api/editor/logout", { method: "POST" });
     router.refresh();
   }
@@ -712,8 +729,8 @@ export default function EditorApp({ initial }: { initial: Content }) {
   // upload several images at once (certificates and company logos)
   async function uploadMany(files: FileList, kind: "certificates" | "companies") {
     setUploading(kind);
-    setNotice(null);
     const added: { src: string; alt: string }[] = [];
+    const failed: string[] = [];
     for (const file of Array.from(files)) {
       try {
         const src = await uploadImage(file);
@@ -724,7 +741,7 @@ export default function EditorApp({ initial }: { initial: Content }) {
             .trim() || (kind === "companies" ? "Company" : "Certificate");
         added.push({ src, alt });
       } catch (err) {
-        fail(`${file.name}: ${err instanceof Error ? err.message : "upload failed."}`);
+        failed.push(`${file.name}: ${err instanceof Error ? err.message : "upload failed."}`);
       }
     }
     if (added.length) {
@@ -732,6 +749,8 @@ export default function EditorApp({ initial }: { initial: Content }) {
       else setContent((c) => ({ ...c, intro: { ...c.intro, companies: [...c.intro.companies, ...added] } }));
     }
     setUploading("");
+    if (failed.length) fail(failed.join(" | "));
+    else if (added.length) showSuccess(`${added.length} file(s) uploaded. Click Save changes to publish.`);
   }
 
   const uploadButton = (kind: "certificates" | "companies", text: string) => (
@@ -850,8 +869,6 @@ export default function EditorApp({ initial }: { initial: Content }) {
             {current.lead} <span>{current.accent}</span>
           </h2>
           <p className="pe-sub">{current.help}</p>
-
-          {notice && <p className={`pe-notice ${notice.type === "ok" ? "pe-ok" : "pe-error"}`}>{notice.text}</p>}
 
           <div className="pe-content">
             {/* ===================== 1. PROFILE & LINKS ===================== */}

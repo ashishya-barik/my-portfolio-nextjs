@@ -13,19 +13,60 @@ const AVAILABILITY_CARD_GRADIENT: React.CSSProperties = {
     "radial-gradient(ellipse 75% 70% at 100% 100%, rgba(6, 148, 162, 0.16) 0%, rgba(11, 79, 92, 0.07) 50%, rgba(10, 14, 18, 0) 80%), linear-gradient(to bottom right, #09171c 0%, #0b1115 55%, #0d1115 100%)",
 };
 
+// Download CV button: same teal and dark colors as the sidebar gradient
+const CV_BUTTON_CSS = `
+.cv-btn {
+  background-image: linear-gradient(110deg, #0b1115 0%, #164e63 25%, #0e7490 50%, #164e63 75%, #0b1115 100%);
+  background-size: 250% 100%;
+  background-position: 50% 0;
+  border: 1px solid #0e7490;
+  transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+}
+.cv-btn:hover, .cv-btn:focus-visible {
+  border-color: #22d3ee;
+  box-shadow: 0 8px 24px rgba(6, 148, 162, 0.45);
+  transform: translateY(-2px);
+  animation: cv-flow 2.4s linear infinite;
+}
+@keyframes cv-flow {
+  from { background-position: 50% 0; }
+  to { background-position: -116.667% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-btn:hover, .cv-btn:focus-visible { animation: none; transform: none; }
+}
+`;
+
+// Mobile top bar (below the xl breakpoint): soft card-style gradient, gradient menu button
+const MOBILE_BAR_CSS = `
+.mobile-menu-bar.mb-grad {
+  background-image: ${AVAILABILITY_CARD_GRADIENT.backgroundImage} !important;
+  border-bottom: 1px solid rgba(6, 148, 162, 0.2);
+}
+.mb-grad .mb-name { color: #fff !important; font-weight: 700; }
+.mb-grad .mb-burger {
+  background-image: radial-gradient(circle at 100% 100%, rgba(6, 148, 162, 0.35) 0%, rgba(11, 79, 92, 0.15) 50%, rgba(10, 14, 18, 0) 80%), linear-gradient(to bottom right, #09171c 0%, #0b1115 55%, #0d1115 100%) !important;
+  border: 1px solid rgba(6, 148, 162, 0.45) !important;
+  transition: border-color 0.3s;
+}
+.mb-grad .mb-burger:hover, .mb-grad .mb-burger:focus-visible { border-color: #22d3ee !important; }
+.mb-grad .mb-burger path { fill: #fff !important; }
+`;
+
 export default async function SiteHeader() {
   const { profile } = await getContent();
   const links = profileLinks(profile);
   return (
     <>
-      <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-2 px-3 bg-white/10 mobile-menu-bar sm:px-6 backdrop-blur-md xl:hidden">
+      <style>{MOBILE_BAR_CSS}</style>
+      <div className="mb-grad fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-2 px-3 bg-white/10 mobile-menu-bar sm:px-6 backdrop-blur-md xl:hidden">
         <div className="text-lg font-medium name">
-          <a href="/" className="flex items-center gap-2 text-black dark:text-white">
+          <a href="/" className="mb-name flex items-center gap-2">
             <img src="/images/ab-logo.png" className="cstm-logo" alt={profile.name} /> <span>{profile.name}</span>
           </a>
         </div>
         <button
-          className="w-12 h-12 border rounded-full hamburger menu_toggle bg-white dark:bg-nightBlack border-platinum dark:border-greyBlack flex-center"
+          className="mb-burger w-12 h-12 border rounded-full hamburger menu_toggle bg-white dark:bg-nightBlack border-platinum dark:border-greyBlack flex-center"
           type="button"
           aria-label="Open Mobile Menu"
         >
@@ -248,12 +289,13 @@ export default async function SiteHeader() {
               text={profile.availabilityText}
             />
             <div className="mt-6">
+              <style>{CV_BUTTON_CSS}</style>
               <a
                 href={profile.cv}
                 download
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-center text-sm border border-theme bg-theme flex items-center justify-center gap-2 text-white rounded-4xl py-3.5 transition duration-300 text-[15px] font-semibold hover:bg-themeHover hover:border-themeHover"
+                className="cv-btn text-center text-sm flex items-center justify-center gap-2 text-white rounded-4xl py-3.5 text-[15px] font-semibold"
               >
                 DOWNLOAD CV{" "}
                 <span className="animate-bounce">

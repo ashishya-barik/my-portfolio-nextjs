@@ -27,7 +27,7 @@ export const defaultContent: Content = {
     text: "about crafting seamless digital experiences that blend creativity, performance, and functionality.",
     highlights: ["Let’s Work Together", "Open for Full-Time Collaboration"],
     buttonText: "Get a quote today!",
-    heroImage: "/images/asu-black-white.webp",
+    heroImage: "/images/p4.webp",
     trustedLabel: "Trusted companies",
     companies: [
       {
@@ -66,7 +66,7 @@ export const defaultContent: Content = {
   },
   about: {
     paragraph:
-      "Hi, my name is Ashishya Barik For the past 5 years, I’ve spent most of my time designing, developing, and managing websites, constantly pushing boundaries to deliver creative and exclusive digital experiences.",
+      "Hi, my name is Ashishya Barik For the past 6 years, I’ve spent most of my time designing, developing, and managing websites, constantly pushing boundaries to deliver creative and exclusive digital experiences.",
     languages: "English, Hindi, & Odia",
   },
   contact: {

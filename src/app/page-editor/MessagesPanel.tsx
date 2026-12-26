@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Message, MessageStatus } from "@/lib/types";
+import { askConfirm, showSuccess } from "./swal";
 
 const STATUS_LABEL: Record<MessageStatus, string> = { new: "New", read: "Read", replied: "Replied" };
 
@@ -58,10 +59,11 @@ export default function MessagesPanel({
 
   async function removeSelected() {
     const n = picked.length;
-    if (!window.confirm(`Delete ${n} selected message${n === 1 ? "" : "s"}? This cannot be undone.`)) return;
+    if (!(await askConfirm(`Delete ${n} selected message${n === 1 ? "" : "s"}?`, "This cannot be undone."))) return;
     if (open && picked.includes(open)) setOpen(null);
-    await call("DELETE", { ids: picked });
+    if (!(await call("DELETE", { ids: picked }))) return;
     setSelected([]);
+    showSuccess(`${n} message${n === 1 ? "" : "s"} deleted.`);
   }
 
   async function call(method: "PATCH" | "DELETE", body: object) {
@@ -77,13 +79,20 @@ export default function MessagesPanel({
         throw new Error(json.error || "Something went wrong.");
       }
       await reload();
+      setBusy(false);
+      return true;
     } catch (err) {
       onError(err instanceof Error ? err.message : "Something went wrong.");
     }
     setBusy(false);
+    return false;
   }
 
   const setStatus = (ids: string[], status: MessageStatus) => call("PATCH", { ids, status });
+  // for buttons the user clicks (opening a message marks it read silently)
+  const changeStatus = async (ids: string[], status: MessageStatus) => {
+    if (await setStatus(ids, status)) showSuccess(`Marked as ${status}.`);
+  };
 
   async function toggle(m: Message) {
     if (open === m.id) return setOpen(null);
@@ -92,9 +101,9 @@ export default function MessagesPanel({
   }
 
   async function remove(m: Message) {
-    if (!window.confirm(`Delete the message from ${m.name}? This cannot be undone.`)) return;
+    if (!(await askConfirm(`Delete the message from ${m.name}?`, "This cannot be undone."))) return;
     if (open === m.id) setOpen(null);
-    await call("DELETE", { ids: [m.id] });
+    if (await call("DELETE", { ids: [m.id] })) showSuccess("Message deleted.");
   }
 
   async function copyEmail(email: string) {
@@ -102,6 +111,7 @@ export default function MessagesPanel({
       await navigator.clipboard.writeText(email);
       setCopied(email);
       setTimeout(() => setCopied(""), 1500);
+      showSuccess(email, "Email copied");
     } catch {
       onError("Could not copy. Select the email and copy it manually.");
     }
@@ -220,7 +230,7 @@ export default function MessagesPanel({
                       <a
                         className="pe-btn pe-primary pe-small"
                         href={`mailto:${m.email}?subject=${encodeURIComponent("Re: your message")}&body=${encodeURIComponent(`Hi ${m.name},\n\n`)}`}
-                        onClick={() => m.status !== "replied" && setStatus([m.id], "replied")}
+                        onClick={() => m.status !== "replied" && changeStatus([m.id], "replied")}
                       >
                         Reply by email
                       </a>
@@ -233,7 +243,7 @@ export default function MessagesPanel({
                           className="pe-input"
                           value={m.status}
                           disabled={busy}
-                          onChange={(e) => setStatus([m.id], e.target.value as MessageStatus)}
+                          onChange={(e) => changeStatus([m.id], e.target.value as MessageStatus)}
                         >
                           <option value="new">New</option>
                           <option value="read">Read</option>

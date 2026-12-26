@@ -4,6 +4,11 @@
     "titles": [
       "Sr. Software Engineer",
       "Full-Stack Developer",
+      "Next.js & JavaScript Developer",
+      "Laravel & API Developer",
+      "WordPress & Plugin Developer",
+      "Shopify & E-commerce Developer",
+      "Headless CMS Specialist",
       "Freelancer"
     ],
     "photo": "/images/self-7.webp",
@@ -25,11 +30,11 @@
     "leadWord": "Passionate",
     "text": "about crafting seamless digital experiences that blend creativity, performance, and functionality.",
     "highlights": [
-      "Let’s Work Together",
-      "Open for Full-Time Collaboration"
+      "Let’s Build Something Great",
+      "Let’s Turn Ideas into Code"
     ],
-    "buttonText": "Get a quote today!",
-    "heroImage": "/images/asu-black-white.webp",
+    "buttonText": "Have an Idea? Let’s Talk",
+    "heroImage": "/images/p4.webp",
     "trustedLabel": "Trusted companies",
     "companies": [
       {
@@ -139,17 +144,17 @@
       "title": "Permitflow",
       "url": "https://permitflow.ca/",
       "logo": "/media/92de5b361362435fc541c3e8.webp"
+    },
+    {
+      "title": "Kasa Hospitals",
+      "url": "https://kasahospitals.com/",
+      "logo": "/media/57ddb4919d575c30cd426944.webp"
     }
   ],
   "passionProjects": [
     {
       "title": "Hisaab",
       "url": "https://hisaab-nu-three.vercel.app/"
-    },
-    {
-      "title": "Kasa Hospitals",
-      "url": "https://kasahospitals.com/",
-      "logo": "/media/43c855007aa2570106903771.webp"
     }
   ],
   "wordpressPlugins": [
@@ -345,7 +350,7 @@
     {
       "school": "Motto +3 Degree College",
       "period": "2014 - 2017",
-      "degree": "B.com"
+      "degree": "B.Com"
     }
   ]
 }
